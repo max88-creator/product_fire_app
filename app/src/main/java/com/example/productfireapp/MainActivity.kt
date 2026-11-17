@@ -5,6 +5,9 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import com.example.productfireapp.add_credit_card.AddCreditCardScreen
+import com.example.productfireapp.add_credit_card.AddCreditCardScreen2
+import com.example.productfireapp.add_credit_card.CreditCardImage
 import com.example.productfireapp.navigation.NavigationGraph
 import com.example.productfireapp.payment_method.PaymentScreen
 import com.example.productfireapp.ui.theme.ProductFireAppTheme
@@ -18,7 +21,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             ProductFireAppTheme {
-                NavigationGraph()
+                AddCreditCardScreen()
             }
         }
     }

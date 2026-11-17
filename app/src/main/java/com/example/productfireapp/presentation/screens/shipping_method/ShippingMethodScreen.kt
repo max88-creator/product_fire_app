@@ -34,7 +34,7 @@ fun ShippingMethodScreen(
         },
         bottomBar = {
             BottomShippingBar(
-                {
+                onShippingInformationClick = {
                     onShippingInformationClick()
                 }
             )

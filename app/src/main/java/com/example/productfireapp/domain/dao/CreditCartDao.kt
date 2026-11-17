@@ -12,10 +12,10 @@ import kotlinx.coroutines.flow.Flow
 @Dao
 interface CreditCartDao {
     @Insert(onConflict = OnConflictStrategy.IGNORE)
-    suspend fun insertCart(item: CreditCart): Boolean
+    suspend fun insertCart(item: CreditCart): Long
 
     @Delete
-    suspend fun deleteCart(item: CreditCart): Boolean
+    suspend fun deleteCart(item: CreditCart): Int
 
     @Query("SELECT * FROM credit_cart")
     fun observeCarts(): Flow<List<CreditCart>>

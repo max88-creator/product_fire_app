@@ -10,11 +10,11 @@ class CreditCartRepositoryImpl @Inject constructor(
     private val dao: CreditCartDao
 ) : CreditCartRepository {
     override suspend fun insertCart(item: CreditCart): Boolean {
-        return dao.insertCart(item)
+        return dao.insertCart(item) != -1L
     }
 
     override suspend fun deleteCart(item: CreditCart): Boolean {
-        return dao.deleteCart(item)
+        return dao.deleteCart(item) > 0
     }
 
     override fun observeCarts(): Flow<List<CreditCart>> {

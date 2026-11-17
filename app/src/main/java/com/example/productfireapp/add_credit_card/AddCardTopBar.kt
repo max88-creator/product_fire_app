@@ -25,8 +25,9 @@ import com.example.productfireapp.ui.theme.AppFontFamily
 import org.w3c.dom.Text
 
 @Composable
-@Preview(showBackground = true)
-fun AddCardTopBar() {
+fun AddCardTopBar(
+    backTooMyCardsListClick: () -> Unit
+) {
     val space = 18.sp * 0.03f
     Box(
         modifier = Modifier
@@ -48,7 +49,9 @@ fun AddCardTopBar() {
                     modifier = Modifier
                         .width(23.dp)
                         .height(16.dp)
-                        .clickable{}
+                        .clickable{
+                            backTooMyCardsListClick()
+                        }
                 )
             }
             Box(

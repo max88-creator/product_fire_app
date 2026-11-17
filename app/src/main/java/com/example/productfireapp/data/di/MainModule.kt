@@ -9,6 +9,7 @@ import com.example.productfireapp.data.database_migrations.Migration3_4
 import com.example.productfireapp.data.database_migrations.Migration4_5
 import com.example.productfireapp.data.db.MainDb
 import com.example.productfireapp.domain.dao.BasketItemDao
+import com.example.productfireapp.domain.dao.CreditCartDao
 import com.example.productfireapp.domain.dao.FavoritesDao
 import com.example.productfireapp.domain.dao.ShippingAddressDao
 import com.example.productfireapp.domain.dao.VegetableDao
@@ -54,6 +55,11 @@ object MainModule {
     @Provides
     fun provideShippingAddressDao(mainDb: MainDb): ShippingAddressDao {
         return mainDb.shippingAddressDao()
+    }
+
+    @Provides
+    fun provideCreditCartDao(mainDb: MainDb): CreditCartDao {
+        return mainDb.creditCartDao()
     }
 }
 

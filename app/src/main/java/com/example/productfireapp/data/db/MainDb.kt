@@ -4,6 +4,7 @@ import androidx.room.Database
 import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
 import com.example.productfireapp.domain.dao.BasketItemDao
+import com.example.productfireapp.domain.dao.CreditCartDao
 import com.example.productfireapp.domain.dao.FavoritesDao
 import com.example.productfireapp.domain.dao.ShippingAddressDao
 import com.example.productfireapp.domain.dao.VegetableDao
@@ -30,6 +31,7 @@ abstract class MainDb: RoomDatabase() {
     abstract fun favoritesDao(): FavoritesDao
     abstract fun basketItemDao(): BasketItemDao
     abstract fun shippingAddressDao(): ShippingAddressDao
+    abstract fun creditCartDao(): CreditCartDao
 }
 
 
