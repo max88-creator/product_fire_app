@@ -11,7 +11,9 @@ plugins {
 android {
     namespace = "com.example.productfireapp"
     compileSdk {
-        version = release(37)
+        version = release(37) {
+            minorApiLevel = 1
+        }
     }
 
     defaultConfig {

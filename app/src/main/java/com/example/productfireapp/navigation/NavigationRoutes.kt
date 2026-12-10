@@ -2,7 +2,7 @@ package com.example.productfireapp.navigation
 
 import kotlinx.serialization.Serializable
 
-//@Serializable
+@Serializable
 sealed interface NavigationRoutes {
     @Serializable
     data object Home : NavigationRoutes

@@ -34,7 +34,6 @@ fun ShippingAddressTextField(
             Icon(
                 painter = painterResource(leadingIcon),
                 contentDescription = null,
-                modifier = modifier,
                 tint = CustomGray
             )
         },
@@ -50,7 +49,7 @@ fun ShippingAddressTextField(
                 )
             )
         },
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth(),
         colors = TextFieldDefaults.colors(
             focusedIndicatorColor = Color.White,

@@ -12,20 +12,70 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
+
 @HiltViewModel
 class ShippingAddressViewModel @Inject constructor(
     private val repository: ShippingAddressRepository
 ) : ViewModel() {
-    private val _shippingAddressUiEvent = Channel<ShippingAddressUiEvent>(Channel.BUFFERED)
-    val shippingAddressUiEvent = _shippingAddressUiEvent.receiveAsFlow()
-    private val _shippingAddressUiState = MutableStateFlow(
+
+
+    private val _state = MutableStateFlow(
         ShippingAddressUiState()
     )
-    val shippingAddressUiState = _shippingAddressUiState.asStateFlow()
+
+    private val _shippingEvents = Channel<ShippingAddressUiEvent>(Channel.BUFFERED)
+    val shippingUiEvent = _shippingEvents.receiveAsFlow()
+    val shippingAddressUiState = _state.asStateFlow()
 
     fun insertAddress(item: ShippingAddress) {
+
         viewModelScope.launch {
-            repository.insertAddress(item)
+            val current = _state.value
+            when {
+                current.nameText.isBlank() -> {
+                    _shippingEvents.send(
+                        ShippingAddressUiEvent.ShowSnackBar(
+                            message = "The name field is empty. Please input the name",
+                            field = ShippingAddressField.NAME
+                        )
+                    )
+                }
+                current.email.isBlank() -> {
+                    _shippingEvents.send(
+                        ShippingAddressUiEvent.ShowSnackBar(
+                            message = "The email field is empty. Please input the name",
+                            field = ShippingAddressField.EMAIL
+                        )
+                    )
+                }
+                current.phoneNumber.isBlank() -> {
+                    _shippingEvents.send(
+                        ShippingAddressUiEvent.ShowSnackBar(
+                            message = "The phone number field is empty. Please input the name",
+                            field = ShippingAddressField.PHONE
+                        )
+                    )
+                }
+                current.address.isBlank() -> {
+                    _shippingEvents.send(
+                        ShippingAddressUiEvent.ShowSnackBar(
+                            message = "The address field is empty. Please input the name",
+                            field = ShippingAddressField.ADDRESS
+                        )
+                    )
+                }
+                current.city.isBlank() -> {
+                    _shippingEvents.send(
+                        ShippingAddressUiEvent.ShowSnackBar(
+                            message = "The email field is empty. Please input the name",
+                            field = ShippingAddressField.CITY
+                        )
+                    )
+                }
+                else -> {
+                    repository.insertAddress(item)
+                }
+            }
         }
     }
 
@@ -35,10 +85,11 @@ class ShippingAddressViewModel @Inject constructor(
         }
     }
 
+
     fun onEvent(event: ShippingAddressEvent) {
         when (event) {
             is ShippingAddressEvent.OnNameTextChange -> {
-                _shippingAddressUiState.update { state ->
+                _state.update { state ->
                     state.copy(
                         nameText = event.name
                     )
@@ -46,7 +97,7 @@ class ShippingAddressViewModel @Inject constructor(
             }
 
             is ShippingAddressEvent.OnEmailTextChange -> {
-                _shippingAddressUiState.update { state ->
+                _state.update { state ->
                     state.copy(
                         email = event.value
                     )
@@ -54,7 +105,7 @@ class ShippingAddressViewModel @Inject constructor(
             }
 
             is ShippingAddressEvent.OnPhoneNumberTextChange -> {
-                _shippingAddressUiState.update { state ->
+                _state.update { state ->
                     state.copy(
                         phoneNumber = event.number
                     )
@@ -62,7 +113,7 @@ class ShippingAddressViewModel @Inject constructor(
             }
 
             is ShippingAddressEvent.OnAddressTextChange -> {
-                _shippingAddressUiState.update { state ->
+                _state.update { state ->
                     state.copy(
                         address = event.address
                     )
@@ -70,7 +121,7 @@ class ShippingAddressViewModel @Inject constructor(
             }
 
             is ShippingAddressEvent.OnZipCodeTextChange -> {
-                _shippingAddressUiState.update { state ->
+                _state.update { state ->
                     state.copy(
                         zipCode = event.value
                     )
@@ -78,14 +129,15 @@ class ShippingAddressViewModel @Inject constructor(
             }
 
             is ShippingAddressEvent.OnCityTextChange -> {
-                _shippingAddressUiState.update { state ->
+                _state.update { state ->
                     state.copy(
                         city = event.value
                     )
                 }
             }
+
             is ShippingAddressEvent.ChoseCountry -> {
-                _shippingAddressUiState.update { state ->
+                _state.update { state ->
                     state.copy(
                         country = event.country
                     )

@@ -16,18 +16,26 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -36,16 +44,28 @@ import com.example.productfireapp.domain.models.Country
 import com.example.productfireapp.domain.models.ShippingAddress
 import com.example.productfireapp.domain.models.displayName
 import com.example.productfireapp.presentation.screens.shipping_adress.view_model.ShippingAddressEvent
+import com.example.productfireapp.presentation.screens.shipping_adress.view_model.ShippingAddressField
+import com.example.productfireapp.presentation.screens.shipping_adress.view_model.ShippingAddressUiEvent
 import com.example.productfireapp.presentation.screens.shipping_adress.view_model.ShippingAddressViewModel
 import com.example.productfireapp.ui.theme.AppFontFamily
 import com.example.productfireapp.ui.theme.CustomGray
 
 @Composable
+@Preview(showBackground = true)
 fun ShippingAddressScreen(
     shippingAddressViewModel: ShippingAddressViewModel = hiltViewModel(),
-    onPaymentMethodClick: () -> Unit,
-    backToShippingMethodScreenClick: () -> Unit
+    onPaymentMethodClick: () -> Unit = {},
+    backToShippingMethodScreenClick: () -> Unit = {}
 ) {
+    val snackbarHostState = remember {
+        SnackbarHostState()
+    }
+
+    val nameFocusRequester = remember { FocusRequester() }
+    val emailFocusRequester = remember { FocusRequester() }
+    val phoneFocusRequester = remember { FocusRequester() }
+    val addressFocusRequester = remember { FocusRequester() }
+    val cityFocusRequester = remember { FocusRequester() }
 
     val state = shippingAddressViewModel.shippingAddressUiState.collectAsState()
 
@@ -56,7 +76,43 @@ fun ShippingAddressScreen(
     val fontSize = 12
     val letterSpacing = fontSize * 0.03f
 
+    LaunchedEffect(true) {
+        shippingAddressViewModel.shippingUiEvent.collect { event ->
+            when (event) {
+                is ShippingAddressUiEvent.ShowSnackBar -> {
+                    val result = snackbarHostState.showSnackbar(
+                        message = event.message,
+                        actionLabel = "Fix",
+                        withDismissAction = true
+                    )
+                    if (result == SnackbarResult.ActionPerformed) {
+                        when (event.field) {
+                            ShippingAddressField.NAME -> {
+                                nameFocusRequester.requestFocus()
+                            }
+                            ShippingAddressField.EMAIL -> {
+                                emailFocusRequester.requestFocus()
+                            }
+                            ShippingAddressField.PHONE -> {
+                                phoneFocusRequester.requestFocus()
+                            }
+                            ShippingAddressField.ADDRESS -> {
+                                addressFocusRequester.requestFocus()
+                            }
+                            ShippingAddressField.CITY -> {
+                                cityFocusRequester.requestFocus()
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
     Scaffold(
+        snackbarHost = {
+            SnackbarHost(hostState = snackbarHostState)
+        },
         topBar = {
             ShippingAddressTopBar(
                 backToShippingMethodScreenClick = {
@@ -102,7 +158,9 @@ fun ShippingAddressScreen(
                     leadingIcon = R.drawable.ic_name,
                     value = item.nameText,
                     label = "Name",
-                    modifier = Modifier.size(24.dp),
+                    modifier = Modifier
+                        .size(24.dp)
+                        .focusRequester(nameFocusRequester),
                     onValueChange = {
                         shippingAddressViewModel.onEvent(
                             ShippingAddressEvent.OnNameTextChange(
@@ -117,7 +175,8 @@ fun ShippingAddressScreen(
                     label = "Email address",
                     modifier = Modifier
                         .width(23.dp)
-                        .height(18.dp),
+                        .height(18.dp)
+                        .focusRequester(emailFocusRequester),
                     onValueChange = {
                         shippingAddressViewModel.onEvent(
                             ShippingAddressEvent.OnEmailTextChange(
@@ -130,7 +189,9 @@ fun ShippingAddressScreen(
                     leadingIcon = R.drawable.ic_telephone,
                     value = item.phoneNumber,
                     label = "Phone number",
-                    modifier = Modifier.size(23.dp),
+                    modifier = Modifier
+                        .size(23.dp)
+                        .focusRequester(phoneFocusRequester),
                     onValueChange = {
                         shippingAddressViewModel.onEvent(
                             ShippingAddressEvent.OnPhoneNumberTextChange(
@@ -145,7 +206,8 @@ fun ShippingAddressScreen(
                     label = "Address",
                     modifier = Modifier
                         .width(20.dp)
-                        .height(26.dp),
+                        .height(26.dp)
+                        .focusRequester(addressFocusRequester),
                     onValueChange = {
                         shippingAddressViewModel.onEvent(
                             ShippingAddressEvent.OnAddressTextChange(
@@ -173,14 +235,15 @@ fun ShippingAddressScreen(
                     leadingIcon = R.drawable.ic_city,
                     value = item.city,
                     label = "City",
-                    modifier = Modifier.size(24.dp),
+                    modifier = Modifier.size(24.dp).focusRequester(cityFocusRequester),
                     onValueChange = {
                         shippingAddressViewModel.onEvent(
                             ShippingAddressEvent.OnCityTextChange(
                                 value = it
                             )
                         )
-                    }
+                    },
+
                 )
                 Box {
                     CountryTextField(
