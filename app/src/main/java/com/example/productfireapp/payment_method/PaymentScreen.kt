@@ -26,11 +26,16 @@ import com.example.productfireapp.payment_method.payment_boxes.PayPalBox
 import com.example.productfireapp.ui.theme.BorderColor
 
 @Composable
-@Preview(showBackground = true)
-fun PaymentScreen() {
+fun PaymentScreen(
+    backClick: () -> Unit
+) {
     Scaffold(
         topBar = {
-            PayTopBar()
+            PayTopBar(
+                backToShippingAddressClick = {
+                    backClick()
+                }
+            )
         },
         bottomBar = {
             PaymentBottomBar(

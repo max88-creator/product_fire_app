@@ -216,7 +216,11 @@ fun NavigationGraph() {
                     )
                 }
             ) {
-                PaymentScreen()
+                PaymentScreen(
+                    backClick = {
+                        navController.popBackStack()
+                    }
+                )
             }
             composable<NavigationRoutes.ShippingAddressScreen>(
                 enterTransition = {

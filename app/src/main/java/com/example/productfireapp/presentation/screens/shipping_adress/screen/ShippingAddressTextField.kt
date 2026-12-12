@@ -1,6 +1,7 @@
 package com.example.productfireapp.presentation.screens.shipping_adress.screen
 
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
@@ -11,6 +12,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.productfireapp.ui.theme.AppFontFamily
 import com.example.productfireapp.ui.theme.CustomGray
@@ -20,6 +22,7 @@ fun ShippingAddressTextField(
     leadingIcon: Int,
     value: String,
     label: String,
+    iconModifier: Modifier = Modifier,
     modifier: Modifier = Modifier,
     onValueChange: (String) -> Unit
 ) {
@@ -34,7 +37,8 @@ fun ShippingAddressTextField(
             Icon(
                 painter = painterResource(leadingIcon),
                 contentDescription = null,
-                tint = CustomGray
+                tint = CustomGray,
+                modifier = iconModifier
             )
         },
         label = {

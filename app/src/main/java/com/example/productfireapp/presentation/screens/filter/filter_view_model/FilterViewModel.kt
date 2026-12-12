@@ -9,6 +9,7 @@ import com.example.productfireapp.domain.repositories.VegetableRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
@@ -54,6 +55,7 @@ class FilterViewModel @Inject constructor(
         }
     }
 
+   // val results: StateFlow<List<String>> =
     fun onEvent(event: FilterScreenEvent) {
         when (event) {
             is FilterScreenEvent.OnMinValueTextChange -> {

@@ -158,8 +158,8 @@ fun ShippingAddressScreen(
                     leadingIcon = R.drawable.ic_name,
                     value = item.nameText,
                     label = "Name",
+                    iconModifier = Modifier.size(24.dp),
                     modifier = Modifier
-                        .size(24.dp)
                         .focusRequester(nameFocusRequester),
                     onValueChange = {
                         shippingAddressViewModel.onEvent(
@@ -173,9 +173,10 @@ fun ShippingAddressScreen(
                     leadingIcon = R.drawable.ic_email,
                     value = item.email,
                     label = "Email address",
-                    modifier = Modifier
+                    iconModifier = Modifier
                         .width(23.dp)
-                        .height(18.dp)
+                        .height(18.dp),
+                    modifier = Modifier
                         .focusRequester(emailFocusRequester),
                     onValueChange = {
                         shippingAddressViewModel.onEvent(
@@ -189,8 +190,9 @@ fun ShippingAddressScreen(
                     leadingIcon = R.drawable.ic_telephone,
                     value = item.phoneNumber,
                     label = "Phone number",
+                    iconModifier = Modifier
+                        .size(23.dp),
                     modifier = Modifier
-                        .size(23.dp)
                         .focusRequester(phoneFocusRequester),
                     onValueChange = {
                         shippingAddressViewModel.onEvent(
@@ -204,9 +206,10 @@ fun ShippingAddressScreen(
                     leadingIcon = R.drawable.ic_address,
                     value = item.address,
                     label = "Address",
+                    iconModifier = Modifier
+                    .width(20.dp)
+                    .height(26.dp),
                     modifier = Modifier
-                        .width(20.dp)
-                        .height(26.dp)
                         .focusRequester(addressFocusRequester),
                     onValueChange = {
                         shippingAddressViewModel.onEvent(
@@ -220,9 +223,10 @@ fun ShippingAddressScreen(
                     leadingIcon = R.drawable.ic_zip_code,
                     value = item.zipCode,
                     label = "Zip code",
-                    modifier = Modifier
-                        .width(26.dp)
-                        .height(18.dp),
+                    iconModifier = Modifier
+                    .width(26.dp)
+                    .height(18.dp),
+                    modifier = Modifier,
                     onValueChange = {
                         shippingAddressViewModel.onEvent(
                             ShippingAddressEvent.OnZipCodeTextChange(
@@ -235,7 +239,9 @@ fun ShippingAddressScreen(
                     leadingIcon = R.drawable.ic_city,
                     value = item.city,
                     label = "City",
-                    modifier = Modifier.size(24.dp).focusRequester(cityFocusRequester),
+                    iconModifier = Modifier
+                    .size(24.dp),
+                    modifier = Modifier.focusRequester(cityFocusRequester),
                     onValueChange = {
                         shippingAddressViewModel.onEvent(
                             ShippingAddressEvent.OnCityTextChange(

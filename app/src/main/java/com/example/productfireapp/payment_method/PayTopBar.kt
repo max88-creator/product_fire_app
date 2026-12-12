@@ -26,9 +26,8 @@ import com.example.productfireapp.R
 import com.example.productfireapp.ui.theme.AppFontFamily
 
 @Composable
-@Preview(showBackground = true)
 fun PayTopBar(
-    backToShippingAddressClick: () -> Unit = {}
+    backToShippingAddressClick: () -> Unit
 ) {
     Box(
         modifier = Modifier

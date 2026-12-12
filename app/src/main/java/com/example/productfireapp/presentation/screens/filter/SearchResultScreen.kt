@@ -43,10 +43,9 @@ fun SearchResultScreen(
     var inputValue by remember { mutableStateOf("") }
     val vegetables = filterVm.vegetables.collectAsState()
 
-
     val searchedVegetables = if (inputValue.isNotBlank()) {
         vegetables.value.filter { vegetable ->
-            vegetable.name.contains(inputValue)
+            vegetable.name.contains(inputValue, ignoreCase = true)
         }
     } else {
         vegetables.value
@@ -59,7 +58,6 @@ fun SearchResultScreen(
         Column(
             modifier = Modifier
                 .padding(horizontal = 17.dp)
-
         )
         {
             Spacer(modifier = Modifier.height(35.dp))
