@@ -27,15 +27,30 @@ interface CreditCartDao {
     suspend fun getDefaultCart(): CreditCart?
 
     @Query("UPDATE credit_cart SET isDefault = 0")
-    suspend fun resetDefault()
+    suspend fun resetDefault(): Int
 
     @Query("UPDATE credit_cart SET isDefault = 1 WHERE id = :cartId")
-    suspend fun setDefault(cartId: Int)
+    suspend fun setDefault(cartId: Int): Int
+
+    @Query(
+        "SELECT EXISTS(" +
+                "SELECT 1 FROM credit_cart " +
+                "WHERE number = :number" +
+                " AND monthYear = :monthYear)"
+    )
+    suspend fun checkMonthYear(number: String, monthYear: String): Boolean
+
+    @Query("SELECT * FROM credit_cart WHERE id = :id")
+    suspend fun getCardById(id: Int): CreditCart?
 
     @Transaction
-    suspend fun updateDefault(cartId: Int) {
-        resetDefault()
-        setDefault(cartId)
+    suspend fun updateDefault(cartId: Int): Boolean {
+        if (getCardById(cartId) != null) {
+            resetDefault()
+            return setDefault(cartId) != 0
+        } else {
+            return false
+        }
     }
 }
 

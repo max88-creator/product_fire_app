@@ -30,15 +30,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.productfireapp.R
 import com.example.productfireapp.domain.models.Country
 import com.example.productfireapp.domain.models.ShippingAddress
@@ -51,11 +50,11 @@ import com.example.productfireapp.ui.theme.AppFontFamily
 import com.example.productfireapp.ui.theme.CustomGray
 
 @Composable
-@Preview(showBackground = true)
 fun ShippingAddressScreen(
     shippingAddressViewModel: ShippingAddressViewModel = hiltViewModel(),
-    onPaymentMethodClick: () -> Unit = {},
-    backToShippingMethodScreenClick: () -> Unit = {}
+    onDefaultCardScreen: () -> Unit,
+    onAddCrdScreen: () -> Unit,
+    backToShippingMethodScreenClick: () -> Unit
 ) {
     val snackbarHostState = remember {
         SnackbarHostState()
@@ -67,7 +66,7 @@ fun ShippingAddressScreen(
     val addressFocusRequester = remember { FocusRequester() }
     val cityFocusRequester = remember { FocusRequester() }
 
-    val state = shippingAddressViewModel.shippingAddressUiState.collectAsState()
+    val state = shippingAddressViewModel.shippingAddressUiState.collectAsStateWithLifecycle()
 
     val item = state.value
 
@@ -90,20 +89,32 @@ fun ShippingAddressScreen(
                             ShippingAddressField.NAME -> {
                                 nameFocusRequester.requestFocus()
                             }
+
                             ShippingAddressField.EMAIL -> {
                                 emailFocusRequester.requestFocus()
                             }
+
                             ShippingAddressField.PHONE -> {
                                 phoneFocusRequester.requestFocus()
                             }
+
                             ShippingAddressField.ADDRESS -> {
                                 addressFocusRequester.requestFocus()
                             }
+
                             ShippingAddressField.CITY -> {
                                 cityFocusRequester.requestFocus()
                             }
                         }
                     }
+                }
+
+                is ShippingAddressUiEvent.OnDefaultCard -> {
+                    onDefaultCardScreen()
+                }
+
+                is ShippingAddressUiEvent.OnAddCard -> {
+                    onAddCrdScreen()
                 }
             }
         }
@@ -123,7 +134,7 @@ fun ShippingAddressScreen(
         bottomBar = {
             ShippingAddressBottomBar(
                 onPaymentMethodClick = {
-                    onPaymentMethodClick()
+                    shippingAddressViewModel.onPaymentMethodClick()
                 }
             )
         }
@@ -207,8 +218,8 @@ fun ShippingAddressScreen(
                     value = item.address,
                     label = "Address",
                     iconModifier = Modifier
-                    .width(20.dp)
-                    .height(26.dp),
+                        .width(20.dp)
+                        .height(26.dp),
                     modifier = Modifier
                         .focusRequester(addressFocusRequester),
                     onValueChange = {
@@ -224,8 +235,8 @@ fun ShippingAddressScreen(
                     value = item.zipCode,
                     label = "Zip code",
                     iconModifier = Modifier
-                    .width(26.dp)
-                    .height(18.dp),
+                        .width(26.dp)
+                        .height(18.dp),
                     modifier = Modifier,
                     onValueChange = {
                         shippingAddressViewModel.onEvent(
@@ -240,7 +251,7 @@ fun ShippingAddressScreen(
                     value = item.city,
                     label = "City",
                     iconModifier = Modifier
-                    .size(24.dp),
+                        .size(24.dp),
                     modifier = Modifier.focusRequester(cityFocusRequester),
                     onValueChange = {
                         shippingAddressViewModel.onEvent(
@@ -248,8 +259,7 @@ fun ShippingAddressScreen(
                                 value = it
                             )
                         )
-                    },
-
+                    }
                 )
                 Box {
                     CountryTextField(

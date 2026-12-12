@@ -3,6 +3,7 @@ package com.example.productfireapp.presentation.screens.shipping_adress.view_mod
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.productfireapp.domain.models.ShippingAddress
+import com.example.productfireapp.domain.repositories.CreditCartRepository
 import com.example.productfireapp.domain.repositories.ShippingAddressRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
@@ -15,7 +16,8 @@ import javax.inject.Inject
 
 @HiltViewModel
 class ShippingAddressViewModel @Inject constructor(
-    private val repository: ShippingAddressRepository
+    private val repository: ShippingAddressRepository,
+    private val cardRepository: CreditCartRepository
 ) : ViewModel() {
 
 
@@ -142,6 +144,20 @@ class ShippingAddressViewModel @Inject constructor(
                         country = event.country
                     )
                 }
+            }
+        }
+    }
+
+     fun onPaymentMethodClick() {
+        viewModelScope.launch {
+            if (cardRepository.getDefaultCart() != null) {
+                _shippingEvents.send(
+                    ShippingAddressUiEvent.OnDefaultCard
+                )
+            } else {
+                _shippingEvents.send(
+                    ShippingAddressUiEvent.OnAddCard
+                )
             }
         }
     }

@@ -4,4 +4,6 @@ sealed interface ShippingAddressUiEvent {
     data class ShowSnackBar(
         val message: String, val field: ShippingAddressField
     ) : ShippingAddressUiEvent
+    object OnDefaultCard: ShippingAddressUiEvent
+    object OnAddCard: ShippingAddressUiEvent
 }
