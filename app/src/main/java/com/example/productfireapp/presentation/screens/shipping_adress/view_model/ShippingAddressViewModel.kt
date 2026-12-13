@@ -8,11 +8,14 @@ import com.example.productfireapp.domain.repositories.ShippingAddressRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
+import kotlin.collections.emptyList
 
 @HiltViewModel
 class ShippingAddressViewModel @Inject constructor(
@@ -28,6 +31,13 @@ class ShippingAddressViewModel @Inject constructor(
     private val _shippingEvents = Channel<ShippingAddressUiEvent>(Channel.BUFFERED)
     val shippingUiEvent = _shippingEvents.receiveAsFlow()
     val shippingAddressUiState = _state.asStateFlow()
+
+    val addressesList = repository.observeAddress()
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5000),
+            initialValue = emptyList()
+        )
 
     fun insertAddress(item: ShippingAddress) {
         viewModelScope.launch {
@@ -74,7 +84,16 @@ class ShippingAddressViewModel @Inject constructor(
                     )
                 }
                 else -> {
-                    repository.insertAddress(item)
+                    val result = repository.insertAddress(item)
+                    if (result) {
+                        _shippingEvents.send(
+                            ShippingAddressUiEvent.OnAddressSaved
+                        )
+                    } else {
+                        _shippingEvents.send(
+                            ShippingAddressUiEvent.OnAddressAlreadyExists
+                        )
+                    }
                 }
             }
         }
