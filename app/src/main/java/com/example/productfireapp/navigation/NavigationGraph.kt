@@ -17,6 +17,8 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.example.productfireapp.add_credit_card.AddCreditCardScreen
+import com.example.productfireapp.question_screen.ui.QuestionScreen
 import com.example.productfireapp.presentation.screens.basket_screen.BasketScreen
 import com.example.productfireapp.bottom_nav_bar.data.BottomMenuItem
 import com.example.productfireapp.bottom_nav_bar.ui.BottomMenu
@@ -48,7 +50,8 @@ fun NavigationGraph() {
                 destination?.hasRoute<NavigationRoutes.SearchResult>() != true &&
                 destination?.hasRoute<NavigationRoutes.ShippingMethodScreen>() != true &&
                 destination?.hasRoute<NavigationRoutes.ShippingAddressScreen>() != true &&
-                destination?.hasRoute<NavigationRoutes.PaymentMethodScreen>() != true
+                destination?.hasRoute<NavigationRoutes.PaymentMethodScreen>() != true &&
+                destination?.hasRoute<NavigationRoutes.Question>() != true
 
     var selectedItemTitle by rememberSaveable {
         mutableStateOf(BottomMenuItem.Home.title)
@@ -205,6 +208,25 @@ fun NavigationGraph() {
                 )
             }
 
+            composable<NavigationRoutes.AddCard>(
+                enterTransition = {
+                    slideIntoContainer(
+                        towards = AnimatedContentTransitionScope.SlideDirection.Left,
+                        animationSpec = tween(
+                            durationMillis = 500,
+                            easing = FastOutSlowInEasing
+                        )
+                    )
+                }
+            )
+            {
+                AddCreditCardScreen(
+                    backClick = {
+                        navController.popBackStack()
+                    }
+                )
+            }
+
             composable<NavigationRoutes.PaymentMethodScreen>(
                 enterTransition = {
                     slideIntoContainer(
@@ -222,6 +244,36 @@ fun NavigationGraph() {
                     }
                 )
             }
+
+            composable<NavigationRoutes.Question>(
+                enterTransition = {
+                    slideIntoContainer(
+                        towards = AnimatedContentTransitionScope.SlideDirection.Left,
+                        animationSpec = tween(
+                            durationMillis = 500,
+                            easing = FastOutSlowInEasing
+                        )
+                    )
+                }
+            ) {
+                QuestionScreen(
+                    backClick = {
+                        navController.popBackStack()
+                    },
+                    onAddCardScreen = {
+                        navController.navigate(NavigationRoutes.AddCard)
+                    },
+                    onOrderSuccess = {},
+                    onCancelClick = {
+                        navController.navigate(NavigationRoutes.Home) {
+                            popUpTo<NavigationRoutes.Home>{
+                                inclusive = false
+                            }
+                            launchSingleTop = true
+                        }
+                    }
+                )
+            }
             composable<NavigationRoutes.ShippingAddressScreen>(
                 enterTransition = {
                     slideIntoContainer(
@@ -234,8 +286,11 @@ fun NavigationGraph() {
                 }
             ) {
                 ShippingAddressScreen(
-                    onPaymentMethodClick = {
-                        navController.navigate(NavigationRoutes.PaymentMethodScreen)
+                    onDefaultCardScreen = {
+
+                    },
+                    onQuestionScreen = {
+                        navController.navigate(NavigationRoutes.Question)
                     },
                     backToShippingMethodScreenClick = {
                         navController.popBackStack()

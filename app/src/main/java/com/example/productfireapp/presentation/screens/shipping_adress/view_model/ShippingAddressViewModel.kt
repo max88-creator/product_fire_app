@@ -156,7 +156,7 @@ class ShippingAddressViewModel @Inject constructor(
                 )
             } else {
                 _shippingEvents.send(
-                    ShippingAddressUiEvent.OnAddCard
+                    ShippingAddressUiEvent.OnQuestionScreen
                 )
             }
         }

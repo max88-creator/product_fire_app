@@ -8,24 +8,35 @@ sealed interface NavigationRoutes {
     data object Home : NavigationRoutes
 
     @Serializable
-    data object SearchResult: NavigationRoutes
+    data object AddCard : NavigationRoutes {
+    }
+
+    @Serializable
+    data object SearchResult : NavigationRoutes
+
     @Serializable
     data object FilterResult : NavigationRoutes
 
     @Serializable
-    data object Filter: NavigationRoutes
+    data object Filter : NavigationRoutes
 
     @Serializable
-    data object PaymentMethodScreen: NavigationRoutes
+    data object PaymentMethodScreen : NavigationRoutes
+
     @Serializable
-    data object ShippingAddressScreen: NavigationRoutes
+    data object ShippingAddressScreen : NavigationRoutes
+
     @Serializable
-    data object ShippingMethodScreen: NavigationRoutes
+    data object ShippingMethodScreen : NavigationRoutes
+
     @Serializable
     data object User : NavigationRoutes
 
     @Serializable
     data object Favorites : NavigationRoutes
+
+    @Serializable
+    data object Question : NavigationRoutes
 
     @Serializable
     data object ProductList : NavigationRoutes

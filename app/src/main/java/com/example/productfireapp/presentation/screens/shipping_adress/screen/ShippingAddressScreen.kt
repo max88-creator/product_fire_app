@@ -22,7 +22,6 @@ import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -53,7 +52,7 @@ import com.example.productfireapp.ui.theme.CustomGray
 fun ShippingAddressScreen(
     shippingAddressViewModel: ShippingAddressViewModel = hiltViewModel(),
     onDefaultCardScreen: () -> Unit,
-    onAddCrdScreen: () -> Unit,
+    onQuestionScreen: () -> Unit,
     backToShippingMethodScreenClick: () -> Unit
 ) {
     val snackbarHostState = remember {
@@ -113,8 +112,8 @@ fun ShippingAddressScreen(
                     onDefaultCardScreen()
                 }
 
-                is ShippingAddressUiEvent.OnAddCard -> {
-                    onAddCrdScreen()
+                is ShippingAddressUiEvent.OnQuestionScreen -> {
+                    onQuestionScreen()
                 }
             }
         }

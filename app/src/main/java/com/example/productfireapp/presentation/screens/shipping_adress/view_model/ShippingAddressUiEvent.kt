@@ -5,5 +5,6 @@ sealed interface ShippingAddressUiEvent {
         val message: String, val field: ShippingAddressField
     ) : ShippingAddressUiEvent
     object OnDefaultCard: ShippingAddressUiEvent
-    object OnAddCard: ShippingAddressUiEvent
+  //  object OnAddCard: ShippingAddressUiEvent
+    object OnQuestionScreen: ShippingAddressUiEvent
 }

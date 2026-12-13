@@ -22,5 +22,9 @@ class BasketItemRepositoryImpl @Inject constructor(
     override suspend fun isBasketItem(id: Int): Boolean {
         return dao.isBasketItem(id)
     }
+
+    override suspend fun deleteAll(): Int {
+        return dao.deleteAll()
+    }
 }
 

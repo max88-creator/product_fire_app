@@ -9,5 +9,6 @@ interface BasketItemRepository {
     suspend fun delete(id: Int): Int
     fun getAllItems(): Flow<List<Vegetable>>
     suspend fun isBasketItem(id: Int): Boolean
+    suspend fun deleteAll(): Int
 }
 

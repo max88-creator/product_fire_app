@@ -61,13 +61,15 @@ fun AddCreditCardScreen(
             topBar = {
                 AddCardTopBar(
                     backTooMyCardsListClick = {
-backClick()
+                        backClick()
                     }
                 )
             },
             bottomBar = {
                 AddCreditCartBottomBar(
-
+                    backStackClick = {
+                        backClick()
+                    }
                 )
             }
         ) { paddingValues ->

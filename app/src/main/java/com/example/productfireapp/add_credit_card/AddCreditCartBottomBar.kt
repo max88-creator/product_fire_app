@@ -23,7 +23,7 @@ import com.example.productfireapp.ui.theme.DarkPrimary
 
 @Composable
 fun AddCreditCartBottomBar(
-
+    backStackClick: () -> Unit
 ) {
     Column(
         modifier = Modifier
@@ -37,7 +37,10 @@ fun AddCreditCartBottomBar(
                 .background(
                     color = DarkPrimary,
                     shape = RoundedCornerShape(5.dp)
-                ),
+                )
+                .clickable {
+                    backStackClick()
+                },
             contentAlignment = Alignment.Center
         ) {
             Text(
@@ -53,3 +56,4 @@ fun AddCreditCartBottomBar(
         Spacer(modifier = Modifier.height(65.dp))
     }
 }
+
