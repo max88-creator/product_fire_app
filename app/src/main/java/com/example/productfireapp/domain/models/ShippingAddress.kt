@@ -1,5 +1,6 @@
 package com.example.productfireapp.domain.models
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 
@@ -13,7 +14,9 @@ data class ShippingAddress(
     val address: String,
     val zipCode: String? = null,
     val city: String,
-    val country: Country
+    val country: Country,
+    @ColumnInfo(defaultValue = "0")
+    val isDefault: Boolean = false
 )
 
 

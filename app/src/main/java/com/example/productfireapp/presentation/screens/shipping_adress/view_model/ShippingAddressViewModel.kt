@@ -30,7 +30,6 @@ class ShippingAddressViewModel @Inject constructor(
     val shippingAddressUiState = _state.asStateFlow()
 
     fun insertAddress(item: ShippingAddress) {
-
         viewModelScope.launch {
             val current = _state.value
             when {

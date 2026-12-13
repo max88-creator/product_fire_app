@@ -18,7 +18,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.example.productfireapp.add_credit_card.AddCreditCardScreen
-import com.example.productfireapp.question_screen.ui.QuestionScreen
+import com.example.productfireapp.presentation.screens.question_screen.ui.QuestionScreen
 import com.example.productfireapp.presentation.screens.basket_screen.BasketScreen
 import com.example.productfireapp.bottom_nav_bar.data.BottomMenuItem
 import com.example.productfireapp.bottom_nav_bar.ui.BottomMenu

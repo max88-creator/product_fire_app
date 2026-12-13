@@ -1,4 +1,4 @@
-package com.example.productfireapp.question_screen.ui
+package com.example.productfireapp.presentation.screens.question_screen.ui
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer

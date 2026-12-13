@@ -1,4 +1,4 @@
-package com.example.productfireapp.question_screen.ui
+package com.example.productfireapp.presentation.screens.question_screen.ui
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -32,6 +32,9 @@ fun QuestionButton(
     Box(
         modifier = Modifier
             .fillMaxWidth()
+            .clickable {
+                onActiveClick()
+            }
             .background(
                 Color.White,
                 shape = RoundedCornerShape(15.dp)
@@ -42,9 +45,7 @@ fun QuestionButton(
                 top = 15.dp,
                 bottom = 15.dp
             )
-            .clickable {
-                onActiveClick()
-            },
+           ,
         content = {
             Row(
                 modifier = Modifier

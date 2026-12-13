@@ -23,7 +23,7 @@ import com.example.productfireapp.utils.ConvertCountry
         BasketItem::class, ShippingAddress::class,
         CreditCart::class
                ],
-    version = 6,
+    version = 7,
     exportSchema = true
 )
 abstract class MainDb: RoomDatabase() {

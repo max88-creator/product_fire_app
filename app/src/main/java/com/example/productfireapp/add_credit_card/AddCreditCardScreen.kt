@@ -44,7 +44,7 @@ import com.example.productfireapp.ui.theme.BorderColor
 @Composable
 fun AddCreditCardScreen(
     viewModel: AddCreditCardViewModel = hiltViewModel(),
-    backClick: () -> Unit
+    backClick: () -> Unit = {}
 ) {
     val letterSpace = 12.sp * 0.03f
     Box(

@@ -3,6 +3,7 @@ package com.example.productfireapp.data.di
 import android.app.Application
 import androidx.room.Room
 import com.example.productfireapp.data.database_migrations.MIGRATION5_6
+import com.example.productfireapp.data.database_migrations.MIGRATION6_7
 import com.example.productfireapp.data.database_migrations.Migration1_2
 import com.example.productfireapp.data.database_migrations.Migration2_3
 import com.example.productfireapp.data.database_migrations.Migration3_4
@@ -33,7 +34,7 @@ object MainModule {
             .addMigrations(
                 Migration1_2, Migration2_3,
                 Migration3_4, Migration4_5,
-                MIGRATION5_6
+                MIGRATION5_6, MIGRATION6_7
             ).build()
     }
 
