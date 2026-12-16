@@ -6,3 +6,4 @@ sealed class ShippingMethodEvents {
     object Nominated: ShippingMethodEvents()
     object OnNextButtonClick: ShippingMethodEvents()
 }
+

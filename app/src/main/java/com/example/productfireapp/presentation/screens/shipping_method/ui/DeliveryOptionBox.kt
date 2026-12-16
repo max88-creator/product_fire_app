@@ -1,6 +1,7 @@
-package com.example.productfireapp.presentation.screens.shipping_method
+package com.example.productfireapp.presentation.screens.shipping_method.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -26,12 +27,16 @@ import com.example.productfireapp.ui.theme.DarkPrimary
 fun DeliveryOptionBox(
     deliveryName: String,
     deliveryDescription: String,
-    coast: Int
+    coast: Int,
+    onActive: () -> Unit
 ) {
     Box(
         modifier = Modifier
             .fillMaxWidth()
             .height(116.dp)
+            .clickable{
+                onActive()
+            }
             .background(color = Color.White)
             .padding(
                 start = 17.dp, end = 17.dp,

@@ -27,7 +27,6 @@ class ShippingAddressRepositoryImpl @Inject constructor(
     }
 
     override suspend fun deleteAddress(item: ShippingAddress): Boolean {
-        dao.deleteAddress(item)
         return db.withTransaction {
             val count = dao.getAddressCount()
             when {
@@ -62,3 +61,4 @@ class ShippingAddressRepositoryImpl @Inject constructor(
         return dao.getDefaultAddress()
     }
 }
+

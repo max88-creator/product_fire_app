@@ -1,4 +1,4 @@
-package com.example.productfireapp.presentation.screens.shipping_method
+package com.example.productfireapp.presentation.screens.shipping_method.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable

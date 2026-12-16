@@ -11,3 +11,4 @@ interface ShippingAddressRepository {
     suspend fun updateDefault(addressId: Int): Boolean
     suspend fun getDefaultAddress(): ShippingAddress?
 }
+

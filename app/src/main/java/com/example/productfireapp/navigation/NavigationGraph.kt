@@ -129,10 +129,7 @@ fun NavigationGraph() {
             }
             composable<NavigationRoutes.ShippingMethodScreen> {
                 ShippingMethodScreen(
-                    backToBasketScreenClick = { navController.popBackStack() },
-                    onShippingInformationClick = {
-                        navController.navigate(NavigationRoutes.ShippingAddressScreen)
-                    }
+                    backToBasketScreenClick = { navController.popBackStack() }
                 )
             }
             composable<NavigationRoutes.FilterResult> {
