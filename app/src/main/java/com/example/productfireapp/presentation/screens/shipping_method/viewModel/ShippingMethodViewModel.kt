@@ -67,6 +67,9 @@ class ShippingMethodViewModel @Inject constructor(
             MethodDialogEvent.OnCancelOrder -> {
                 viewModelScope.launch {
                     basketItemRepository.deleteAll()
+                    _uiEvents.send(
+                        ShippingMethodUiEvents.OnHomeScreen
+                    )
                 }
             }
             MethodDialogEvent.OnNewAddressScreen -> {

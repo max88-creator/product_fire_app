@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -24,14 +25,37 @@ import com.example.productfireapp.presentation.screens.shipping_method.ui.Method
 import com.example.productfireapp.presentation.screens.shipping_method.ui.TopShippingBar
 import com.example.productfireapp.presentation.screens.shipping_method.viewModel.MethodDialogEvent
 import com.example.productfireapp.presentation.screens.shipping_method.viewModel.ShippingMethodEvents
+import com.example.productfireapp.presentation.screens.shipping_method.viewModel.ShippingMethodUiEvents
 import com.example.productfireapp.presentation.screens.shipping_method.viewModel.ShippingMethodViewModel
 import com.example.productfireapp.ui.theme.BorderColor
 
 @Composable
 fun ShippingMethodScreen(
+    onHomeScreen: () -> Unit,
+    onNewAddressScreen: () -> Unit,
+    onDefaultAddressScreen: () -> Unit,
     backToBasketScreenClick: () -> Unit,
     shippingMethodViewModel: ShippingMethodViewModel = hiltViewModel()
 ) {
+
+    LaunchedEffect(Unit) {
+        shippingMethodViewModel.uiEvents.collect { event ->
+            when (event) {
+                ShippingMethodUiEvents.OnHomeScreen -> {
+                    onHomeScreen()
+                }
+
+                ShippingMethodUiEvents.OnNewAddressScreen -> {
+                    onNewAddressScreen()
+                }
+
+                ShippingMethodUiEvents.OnDefaultAddress -> {
+                    onDefaultAddressScreen()
+                }
+            }
+        }
+    }
+
     Scaffold(
         topBar = {
             TopShippingBar(

@@ -5,7 +5,6 @@ import androidx.compose.runtime.MutableState
 interface ShippingMethodUiEvents {
     object OnDefaultAddress : ShippingMethodUiEvents
     object OnNewAddressScreen : ShippingMethodUiEvents
-    // object OnQuestionScreen: ShippingMethodUiEvents
     object OnHomeScreen : ShippingMethodUiEvents
 }
 
