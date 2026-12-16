@@ -1,4 +1,4 @@
-package com.example.productfireapp.domain.repositories
+package com.example.productfireapp.presentation.screens.basket_screen.repository
 
 import com.example.productfireapp.domain.models.BasketItem
 import com.example.productfireapp.domain.models.Vegetable
@@ -10,5 +10,5 @@ interface BasketItemRepository {
     fun getAllItems(): Flow<List<Vegetable>>
     suspend fun isBasketItem(id: Int): Boolean
     suspend fun deleteAll(): Int
+    suspend fun updateTotalPrice(currentPrice: Double, newItem: Double): Double
 }
-

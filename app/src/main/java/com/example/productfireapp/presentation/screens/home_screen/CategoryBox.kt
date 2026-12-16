@@ -30,7 +30,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.example.productfireapp.R
-import com.example.productfireapp.presentation.viewmodels.HomeScreenViewModel
+import com.example.productfireapp.presentation.screens.home_screen.viewModel.HomeScreenViewModel
 import com.example.productfireapp.ui.theme.AppFontFamily
 import com.example.productfireapp.ui.theme.CustomGray
 import kotlinx.coroutines.launch

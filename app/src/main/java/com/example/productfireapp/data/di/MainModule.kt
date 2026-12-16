@@ -2,6 +2,7 @@ package com.example.productfireapp.data.di
 
 import android.app.Application
 import androidx.room.Room
+import com.example.productfireapp.CheckoutState
 import com.example.productfireapp.data.database_migrations.MIGRATION5_6
 import com.example.productfireapp.data.database_migrations.MIGRATION6_7
 import com.example.productfireapp.data.database_migrations.Migration1_2
@@ -14,10 +15,14 @@ import com.example.productfireapp.domain.dao.CreditCartDao
 import com.example.productfireapp.domain.dao.FavoritesDao
 import com.example.productfireapp.domain.dao.ShippingAddressDao
 import com.example.productfireapp.domain.dao.VegetableDao
+import com.example.productfireapp.domain.models.BasketItem
+import com.example.productfireapp.domain.models.Vegetable
+import com.example.productfireapp.presentation.screens.basket_screen.repository.BasketItemRepository
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
+import kotlinx.coroutines.flow.Flow
 import javax.inject.Singleton
 
 @Module
@@ -37,7 +42,6 @@ object MainModule {
                 MIGRATION5_6, MIGRATION6_7
             ).build()
     }
-
     @Provides
     fun provideVegetableDao(mainDb: MainDb): VegetableDao {
         return mainDb.vegetableDao()

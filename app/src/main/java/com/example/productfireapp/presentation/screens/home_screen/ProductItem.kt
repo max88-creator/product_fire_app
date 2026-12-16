@@ -33,7 +33,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.example.productfireapp.R
 import com.example.productfireapp.domain.models.Vegetable
 import com.example.productfireapp.presentation.viewmodels.FavoritesScreenViewModel
-import com.example.productfireapp.presentation.viewmodels.HomeScreenViewModel
+import com.example.productfireapp.presentation.screens.home_screen.viewModel.HomeScreenViewModel
 import com.example.productfireapp.ui.theme.AppFontFamily
 import com.example.productfireapp.ui.theme.BorderColor
 import com.example.productfireapp.ui.theme.CustomGray

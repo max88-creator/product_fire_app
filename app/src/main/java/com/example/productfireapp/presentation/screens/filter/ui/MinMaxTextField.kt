@@ -1,4 +1,4 @@
-package com.example.productfireapp.presentation.screens.filter
+package com.example.productfireapp.presentation.screens.filter.ui
 
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape

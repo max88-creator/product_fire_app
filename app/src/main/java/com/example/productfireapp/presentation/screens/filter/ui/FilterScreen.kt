@@ -1,4 +1,4 @@
-package com.example.productfireapp.presentation.screens.filter
+package com.example.productfireapp.presentation.screens.filter.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -25,7 +25,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
-import com.example.productfireapp.presentation.screens.filter.filter_components.TopFilterBar
+import com.example.productfireapp.presentation.screens.filter.ui.filter_components.TopFilterBar
 import com.example.productfireapp.presentation.screens.filter.filter_view_model.FilterScreenEvent
 import com.example.productfireapp.presentation.screens.filter.filter_view_model.FilterViewModel
 import com.example.productfireapp.ui.theme.AppFontFamily

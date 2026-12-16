@@ -116,6 +116,9 @@ fun ShippingAddressScreen(
                 is ShippingAddressUiEvent.OnQuestionScreen -> {
                     onQuestionScreen()
                 }
+
+
+                else -> {}
             }
         }
     }

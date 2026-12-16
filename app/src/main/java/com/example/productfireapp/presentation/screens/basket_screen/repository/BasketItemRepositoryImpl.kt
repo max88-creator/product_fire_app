@@ -1,9 +1,8 @@
-package com.example.productfireapp.data.repositories
+package com.example.productfireapp.presentation.screens.basket_screen.repository
 
 import com.example.productfireapp.domain.dao.BasketItemDao
 import com.example.productfireapp.domain.models.BasketItem
 import com.example.productfireapp.domain.models.Vegetable
-import com.example.productfireapp.domain.repositories.BasketItemRepository
 import kotlinx.coroutines.flow.Flow
 import javax.inject.Inject
 
@@ -25,6 +24,13 @@ class BasketItemRepositoryImpl @Inject constructor(
 
     override suspend fun deleteAll(): Int {
         return dao.deleteAll()
+    }
+
+    override suspend fun updateTotalPrice(
+        currentPrice: Double,
+        newItem: Double
+    ): Double {
+        return currentPrice + newItem
     }
 }
 

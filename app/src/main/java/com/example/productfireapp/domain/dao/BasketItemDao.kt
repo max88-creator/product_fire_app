@@ -26,6 +26,9 @@ interface BasketItemDao {
 
     @Query("DELETE FROM basket_item")
     suspend fun deleteAll(): Int
+
+    @Query("SELECT * FROM basket_item")
+    suspend fun getBasketReferences(): List<BasketItem>
 }
 
 

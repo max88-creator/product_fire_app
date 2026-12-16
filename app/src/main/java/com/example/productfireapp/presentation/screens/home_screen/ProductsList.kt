@@ -19,7 +19,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
-import com.example.productfireapp.presentation.viewmodels.HomeScreenViewModel
+import com.example.productfireapp.presentation.screens.home_screen.viewModel.HomeScreenViewModel
 import com.example.productfireapp.ui.theme.TextBoxGray
 
 @Composable

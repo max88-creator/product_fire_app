@@ -15,7 +15,10 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
-import com.example.productfireapp.presentation.viewmodels.BasketScreenViewModel
+import com.example.productfireapp.presentation.screens.basket_screen.ui.CartBottomBar
+import com.example.productfireapp.presentation.screens.basket_screen.ui.CartTopBar
+import com.example.productfireapp.presentation.screens.basket_screen.ui.SwipeItem
+import com.example.productfireapp.presentation.screens.basket_screen.viewModel.BasketScreenViewModel
 import com.example.productfireapp.ui.theme.CustomGray
 
 @Composable
@@ -33,9 +36,9 @@ fun BasketScreen(
         item.coast * item.count
     }
 
-    val shippingCharge = 3
+    val shippingCharge = basketItemViewModel.shippingCharges.collectAsState()
 
-    val totalPrice = sum + shippingCharge
+    val totalPrice = basketItemViewModel.totalPrice.collectAsState()
 
     Scaffold(
         topBar = {
@@ -48,8 +51,8 @@ fun BasketScreen(
         bottomBar = {
             CartBottomBar(
                 subtotal = sum,
-                shippingCharge = shippingCharge,
-                total = totalPrice,
+                shippingCharge = shippingCharge.value,
+                total = totalPrice.value,
                 onShippingMethodNavigate = {
                     onShippingMethodNavigate()
                 }

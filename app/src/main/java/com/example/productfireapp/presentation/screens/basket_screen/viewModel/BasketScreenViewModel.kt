@@ -1,22 +1,22 @@
-package com.example.productfireapp.presentation.viewmodels
+package com.example.productfireapp.presentation.screens.basket_screen.viewModel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.productfireapp.domain.repositories.BasketItemRepository
-import com.example.productfireapp.domain.repositories.VegetableRepository
+import com.example.productfireapp.CheckoutState
+import com.example.productfireapp.presentation.screens.basket_screen.repository.BasketItemRepository
+import com.example.productfireapp.presentation.screens.home_screen.repository.VegetableRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
-import kotlin.math.roundToInt
 
 @HiltViewModel
 class BasketScreenViewModel @Inject constructor(
     private val vegetableRepository: VegetableRepository,
     private val basketItemRepository: BasketItemRepository,
+    private val checkoutState: CheckoutState
 ) : ViewModel() {
-
     val basketItemState = basketItemRepository.getAllItems()
         .stateIn(
             scope = viewModelScope,
@@ -29,14 +29,8 @@ class BasketScreenViewModel @Inject constructor(
             vegetableRepository.removeFromBasket(id)
         }
     }
-//    fun Double.formatPricePrecise(): String {
-//        val rounded = (this * 10).roundToInt() / 10.0
-//        return if (rounded % 1 == 0.0) {
-//            rounded.toInt().toString()
-//        } else {
-//            String.format("%.1f", rounded)
-//        }
-//    }
-}
+    val totalPrice = checkoutState.totalPrice
 
+    val shippingCharges = checkoutState.shippingCharges
+}
 

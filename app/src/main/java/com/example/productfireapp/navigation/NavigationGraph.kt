@@ -23,9 +23,9 @@ import com.example.productfireapp.presentation.screens.basket_screen.BasketScree
 import com.example.productfireapp.bottom_nav_bar.data.BottomMenuItem
 import com.example.productfireapp.bottom_nav_bar.ui.BottomMenu
 import com.example.productfireapp.payment_method.PaymentScreen
-import com.example.productfireapp.presentation.screens.filter.FilterResultScreen
-import com.example.productfireapp.presentation.screens.filter.FilterScreen
-import com.example.productfireapp.presentation.screens.filter.SearchResultScreen
+import com.example.productfireapp.presentation.screens.filter.ui.FilterResultScreen
+import com.example.productfireapp.presentation.screens.filter.ui.FilterScreen
+import com.example.productfireapp.presentation.screens.filter.ui.SearchResultScreen
 import com.example.productfireapp.presentation.screens.favorites.FavoritesList
 import com.example.productfireapp.presentation.screens.home_screen.HomeScreen
 import com.example.productfireapp.presentation.screens.home_screen.ProductsList

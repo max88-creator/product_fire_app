@@ -1,4 +1,4 @@
-package com.example.productfireapp.presentation.screens.filter
+package com.example.productfireapp.presentation.screens.filter.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement

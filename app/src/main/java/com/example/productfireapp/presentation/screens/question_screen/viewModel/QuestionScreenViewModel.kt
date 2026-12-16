@@ -2,7 +2,7 @@ package com.example.productfireapp.presentation.screens.question_screen.viewMode
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.productfireapp.domain.repositories.BasketItemRepository
+import com.example.productfireapp.presentation.screens.basket_screen.repository.BasketItemRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.receiveAsFlow

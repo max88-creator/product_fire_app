@@ -1,6 +1,5 @@
-package com.example.productfireapp.domain.repositories
+package com.example.productfireapp.presentation.screens.home_screen.repository
 
-import com.example.productfireapp.domain.models.Favorite
 import com.example.productfireapp.domain.models.Vegetable
 import kotlinx.coroutines.flow.Flow
 
