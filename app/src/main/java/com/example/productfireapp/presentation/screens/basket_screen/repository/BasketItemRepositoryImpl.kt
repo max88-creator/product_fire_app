@@ -27,11 +27,11 @@ class BasketItemRepositoryImpl @Inject constructor(
     }
 
 
-    override suspend fun updateTotalPrice(
-        currentPrice: Double,
-        newItem: Double
-    ): Double {
-        return currentPrice + newItem
-    }
+//    override suspend fun updateTotalPrice(
+//        currentPrice: Double,
+//        newItem: Double
+//    ): Double {
+//        return currentPrice + newItem
+//    }
 }
 

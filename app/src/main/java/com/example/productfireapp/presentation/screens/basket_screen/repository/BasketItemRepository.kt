@@ -10,5 +10,5 @@ interface BasketItemRepository {
     fun getAllItems(): Flow<List<Vegetable>>
     suspend fun isBasketItem(id: Int): Boolean
     suspend fun resetChosenItems()
-    suspend fun updateTotalPrice(currentPrice: Double, newItem: Double): Double
+  //  suspend fun updateTotalPrice(currentPrice: Double, newItem: Double): Double
 }

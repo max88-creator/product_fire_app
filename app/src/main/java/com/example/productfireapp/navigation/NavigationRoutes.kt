@@ -8,6 +8,9 @@ sealed interface NavigationRoutes {
     data object Home : NavigationRoutes
 
     @Serializable
+    data object OrderSuccess : NavigationRoutes
+
+    @Serializable
     data object AddCard : NavigationRoutes {
     }
 

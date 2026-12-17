@@ -22,6 +22,7 @@ import com.example.productfireapp.presentation.screens.question_screen.ui.Questi
 import com.example.productfireapp.presentation.screens.basket_screen.BasketScreen
 import com.example.productfireapp.bottom_nav_bar.data.BottomMenuItem
 import com.example.productfireapp.bottom_nav_bar.ui.BottomMenu
+import com.example.productfireapp.order_succes.OrderSuccessScreen
 import com.example.productfireapp.payment_method.PaymentScreen
 import com.example.productfireapp.presentation.screens.filter.ui.FilterResultScreen
 import com.example.productfireapp.presentation.screens.filter.ui.FilterScreen
@@ -30,7 +31,7 @@ import com.example.productfireapp.presentation.screens.favorites.FavoritesList
 import com.example.productfireapp.presentation.screens.home_screen.HomeScreen
 import com.example.productfireapp.presentation.screens.home_screen.ProductsList
 import com.example.productfireapp.presentation.screens.shipping_method.ShippingMethodScreen
-import com.example.productfireapp.presentation.screens.shipping_adress.screen.ShippingAddressScreen
+import com.example.productfireapp.presentation.screens.shipping_adress.screen.NewAddressScreen
 import com.example.productfireapp.user_screen.UserScreen
 
 @Composable
@@ -119,7 +120,17 @@ fun NavigationGraph() {
                 )
             }
 
-            composable<NavigationRoutes.SearchResult> {
+            composable<NavigationRoutes.SearchResult>(
+                enterTransition = {
+                    slideIntoContainer(
+                        towards = AnimatedContentTransitionScope.SlideDirection.Right,
+                        animationSpec = tween(
+                            durationMillis = 500,
+                            easing = FastOutSlowInEasing
+                        )
+                    )
+                }
+            ) {
                 SearchResultScreen(
                     onFilterScreen = {
                         navController.navigate(NavigationRoutes.Filter)
@@ -127,7 +138,37 @@ fun NavigationGraph() {
                     viewModelStoreOwner = viewModelStoreOwner
                 )
             }
-            composable<NavigationRoutes.ShippingMethodScreen> {
+            composable<NavigationRoutes.OrderSuccess>(
+                enterTransition = {
+                    slideIntoContainer(
+                        towards = AnimatedContentTransitionScope.SlideDirection.Right,
+                        animationSpec = tween(
+                            durationMillis = 500,
+                            easing = FastOutSlowInEasing
+                        )
+                    )
+                }
+            ) {
+                OrderSuccessScreen(
+                    backClick = {
+                        navController.navigate(NavigationRoutes.Home)
+                    },
+                    onTrackClick = {
+
+                    }
+                )
+            }
+            composable<NavigationRoutes.ShippingMethodScreen>(
+                enterTransition = {
+                    slideIntoContainer(
+                        towards = AnimatedContentTransitionScope.SlideDirection.Right,
+                        animationSpec = tween(
+                            durationMillis = 500,
+                            easing = FastOutSlowInEasing
+                        )
+                    )
+                }
+            ) {
                 ShippingMethodScreen(
                     onHomeScreen = {
                         navController.navigate(NavigationRoutes.Home)
@@ -269,7 +310,9 @@ fun NavigationGraph() {
                     onAddCardScreen = {
                         navController.navigate(NavigationRoutes.AddCard)
                     },
-                    onOrderSuccess = {},
+                    onOrderSuccess = {
+                        navController.navigate(NavigationRoutes.OrderSuccess)
+                    },
                     onCancelClick = {
                         navController.navigate(NavigationRoutes.Home) {
                             popUpTo<NavigationRoutes.Home> {
@@ -291,7 +334,7 @@ fun NavigationGraph() {
                     )
                 }
             ) {
-                ShippingAddressScreen(
+                NewAddressScreen(
                     onDefaultCardScreen = {
 
                     },

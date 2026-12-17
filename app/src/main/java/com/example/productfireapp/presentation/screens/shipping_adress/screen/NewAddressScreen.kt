@@ -33,7 +33,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -50,7 +49,7 @@ import com.example.productfireapp.ui.theme.AppFontFamily
 import com.example.productfireapp.ui.theme.CustomGray
 
 @Composable
-fun ShippingAddressScreen(
+fun NewAddressScreen(
     shippingAddressViewModel: ShippingAddressViewModel = hiltViewModel(),
     onDefaultCardScreen: () -> Unit,
     onQuestionScreen: () -> Unit,

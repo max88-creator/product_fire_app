@@ -20,7 +20,6 @@ class ShippingAddressViewModel @Inject constructor(
     private val cardRepository: CreditCartRepository
 ) : ViewModel() {
 
-
     private val _state = MutableStateFlow(
         ShippingAddressUiState()
     )
