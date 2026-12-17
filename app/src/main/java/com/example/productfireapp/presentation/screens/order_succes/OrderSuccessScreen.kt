@@ -50,8 +50,7 @@ fun OrderSuccessScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(paddingValues)
-                .background(color = CustomGray.copy(alpha = 0.2f))
-                ,
+                .background(color = CustomGray.copy(alpha = 0.2f)),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {

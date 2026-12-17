@@ -32,6 +32,7 @@ import com.example.productfireapp.presentation.screens.home_screen.HomeScreen
 import com.example.productfireapp.presentation.screens.home_screen.ProductsList
 import com.example.productfireapp.presentation.screens.shipping_method.ShippingMethodScreen
 import com.example.productfireapp.presentation.screens.shipping_adress.screen.NewAddressScreen
+import com.example.productfireapp.track_order.TrackOrderScreen
 import com.example.productfireapp.user_screen.UserScreen
 
 @Composable
@@ -52,7 +53,8 @@ fun NavigationGraph() {
                 destination?.hasRoute<NavigationRoutes.ShippingMethodScreen>() != true &&
                 destination?.hasRoute<NavigationRoutes.ShippingAddressScreen>() != true &&
                 destination?.hasRoute<NavigationRoutes.PaymentMethodScreen>() != true &&
-                destination?.hasRoute<NavigationRoutes.Question>() != true
+                destination?.hasRoute<NavigationRoutes.Question>() != true &&
+                destination?.hasRoute<NavigationRoutes.TrackOrder>() != true
 
     var selectedItemTitle by rememberSaveable {
         mutableStateOf(BottomMenuItem.Home.title)
@@ -154,7 +156,7 @@ fun NavigationGraph() {
                         navController.navigate(NavigationRoutes.Home)
                     },
                     onTrackClick = {
-
+                        navController.navigate(NavigationRoutes.TrackOrder)
                     }
                 )
             }
@@ -246,8 +248,7 @@ fun NavigationGraph() {
                         )
                     )
                 }
-            )
-            {
+            ) {
                 ProductsList(
                     backToHomeScreenClick = {
                         navController.popBackStack()
@@ -346,7 +347,21 @@ fun NavigationGraph() {
                     }
                 )
             }
-
+            composable<NavigationRoutes.TrackOrder>(
+                enterTransition = {
+                    slideIntoContainer(
+                        towards = AnimatedContentTransitionScope.SlideDirection.Left,
+                        animationSpec = tween(
+                            durationMillis = 500,
+                            easing = FastOutSlowInEasing
+                        )
+                    )
+                }
+            ) {
+                TrackOrderScreen(
+                    backClick = { navController.popBackStack() }
+                )
+            }
             composable<NavigationRoutes.Filter>(
                 enterTransition = {
                     slideIntoContainer(
@@ -357,8 +372,7 @@ fun NavigationGraph() {
                         )
                     )
                 }
-            )
-            {
+            ) {
                 FilterScreen(
                     backToHomeClick = {
                         navController.popBackStack()

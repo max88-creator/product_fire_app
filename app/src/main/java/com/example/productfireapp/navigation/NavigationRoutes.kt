@@ -11,6 +11,9 @@ sealed interface NavigationRoutes {
     data object OrderSuccess : NavigationRoutes
 
     @Serializable
+    data object TrackOrder : NavigationRoutes
+
+    @Serializable
     data object AddCard : NavigationRoutes {
     }
 
