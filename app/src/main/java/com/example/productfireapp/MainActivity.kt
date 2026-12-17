@@ -5,8 +5,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import com.example.productfireapp.navigation.NavigationGraph
-import com.example.productfireapp.order_succes.OrderSuccessScreen
+import com.example.productfireapp.presentation.screens.order_succes.OrderSuccessScreen
 import com.example.productfireapp.ui.theme.ProductFireAppTheme
 import dagger.hilt.android.AndroidEntryPoint
 

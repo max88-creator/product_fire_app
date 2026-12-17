@@ -1,4 +1,4 @@
-package com.example.productfireapp.order_succes
+package com.example.productfireapp.presentation.screens.order_succes
 
 
 import androidx.compose.foundation.Image
