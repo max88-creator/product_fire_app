@@ -4,6 +4,7 @@ import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
+import androidx.room.Transaction
 import com.example.productfireapp.domain.models.BasketItem
 import com.example.productfireapp.domain.models.Vegetable
 import kotlinx.coroutines.flow.Flow
@@ -16,19 +17,27 @@ interface BasketItemDao {
     @Query("DELETE FROM basket_item WHERE id = :id")
     suspend fun delete(id: Int): Int
 
-    @Query("SELECT vegetable.* FROM " +
-            "vegetable INNER JOIN basket_item ON" +
-            " vegetable.id = basket_item.id")
+    @Query(
+        "SELECT vegetable.* FROM " +
+                "vegetable INNER JOIN basket_item ON" +
+                " vegetable.id = basket_item.id"
+    )
     fun getAllItems(): Flow<List<Vegetable>>
 
     @Query("SELECT EXISTS(SELECT 1 FROM basket_item WHERE id = :id)")
     suspend fun isBasketItem(id: Int): Boolean
 
-    @Query("DELETE FROM basket_item")
-    suspend fun deleteAll(): Int
+    @Query("UPDATE vegetable SET count = 0 WHERE id IN (SELECT id FROM basket_item)")
+    suspend fun resetVegCount()
 
-    @Query("SELECT * FROM basket_item")
-    suspend fun getBasketReferences(): List<BasketItem>
+    @Query("DELETE FROM basket_item")
+    suspend fun resetBasket()
+
+    @Transaction
+    suspend fun resetChosenItems() {
+        resetVegCount()
+        resetBasket()
+    }
 }
 
 

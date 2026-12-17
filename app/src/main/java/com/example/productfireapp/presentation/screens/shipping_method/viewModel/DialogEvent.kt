@@ -4,3 +4,4 @@ sealed class MethodDialogEvent {
     object OnNewAddressScreen: MethodDialogEvent()
     object OnCancelOrder: MethodDialogEvent()
 }
+

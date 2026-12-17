@@ -6,3 +6,4 @@ interface DialogController {
     val openDialog: MutableState<Boolean>
     val dialogTitle: MutableState<String>
 }
+

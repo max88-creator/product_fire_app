@@ -129,6 +129,15 @@ fun NavigationGraph() {
             }
             composable<NavigationRoutes.ShippingMethodScreen> {
                 ShippingMethodScreen(
+                    onHomeScreen = {
+                        navController.navigate(NavigationRoutes.Home)
+                    },
+                    onNewAddressScreen = {
+                        navController.navigate(NavigationRoutes.ShippingAddressScreen)
+                    },
+                    onDefaultAddressScreen = {
+
+                    },
                     backToBasketScreenClick = { navController.popBackStack() }
                 )
             }
@@ -263,7 +272,7 @@ fun NavigationGraph() {
                     onOrderSuccess = {},
                     onCancelClick = {
                         navController.navigate(NavigationRoutes.Home) {
-                            popUpTo<NavigationRoutes.Home>{
+                            popUpTo<NavigationRoutes.Home> {
                                 inclusive = false
                             }
                             launchSingleTop = true

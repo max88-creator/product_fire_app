@@ -19,7 +19,7 @@ class QuestionScreenViewModel @Inject constructor(
         viewModelScope.launch {
             when(events) {
                 is QuestionEvents.OnCancelOrderClick -> {
-                    basketRepository.deleteAll()
+                    basketRepository.resetChosenItems()
                     _uiEvents.send(
                         QuestionUiEvents.OnHomeScreenNavigate
                     )
@@ -30,7 +30,7 @@ class QuestionScreenViewModel @Inject constructor(
                    )
                 }
                 is QuestionEvents.OnSuccessNavigate -> {
-                    basketRepository.deleteAll()
+                    basketRepository.resetChosenItems()
                     _uiEvents.send(
                         QuestionUiEvents.OnSuccessNavigate
                     )
