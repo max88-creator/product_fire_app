@@ -69,9 +69,6 @@ fun NewAddressScreen(
     val state = shippingAddressViewModel.shippingAddressUiState.collectAsStateWithLifecycle()
     val item = state.value
 
-    val isAddressValid = item.nameText.isNotBlank() && item.phoneNumber.isNotBlank() &&
-            item.email.isNotBlank() && item.address.isNotBlank() && item.city.isNotBlank()
-
     var expanded by remember { mutableStateOf(false) }
 
     val fontSize = 12
