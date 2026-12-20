@@ -1,10 +1,14 @@
 package com.example.productfireapp.presentation.screens.shipping_adress.view_model
 
+import android.util.Log
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.productfireapp.domain.models.ShippingAddress
 import com.example.productfireapp.domain.repositories.CreditCartRepository
 import com.example.productfireapp.domain.repositories.ShippingAddressRepository
+import com.google.firebase.crashlytics.internal.model.CrashlyticsReport
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -27,7 +31,6 @@ class ShippingAddressViewModel @Inject constructor(
     private val _shippingEvents = Channel<ShippingAddressUiEvent>(Channel.BUFFERED)
     val shippingUiEvent = _shippingEvents.receiveAsFlow()
     val shippingAddressUiState = _state.asStateFlow()
-
     fun insertAddress(item: ShippingAddress) {
         viewModelScope.launch {
             val current = _state.value
@@ -39,41 +42,99 @@ class ShippingAddressViewModel @Inject constructor(
                             field = ShippingAddressField.NAME
                         )
                     )
+                    _state.update { state ->
+                        state.copy(
+                            isClicked = false
+                        )
+                    }
                 }
+
                 current.email.isBlank() -> {
                     _shippingEvents.send(
                         ShippingAddressUiEvent.ShowSnackBar(
-                            message = "The email field is empty. Please input the name",
+                            message = "The email field is empty. Please input the email",
                             field = ShippingAddressField.EMAIL
                         )
                     )
+                    _state.update { state ->
+                        state.copy(
+                            isClicked = false
+                        )
+                    }
                 }
+
                 current.phoneNumber.isBlank() -> {
                     _shippingEvents.send(
                         ShippingAddressUiEvent.ShowSnackBar(
-                            message = "The phone number field is empty. Please input the name",
+                            message = "The phone number field is empty. " +
+                                    "Please input the phone number",
                             field = ShippingAddressField.PHONE
                         )
                     )
+                    _state.update { state ->
+                        state.copy(
+                            isClicked = false
+                        )
+                    }
                 }
+
                 current.address.isBlank() -> {
                     _shippingEvents.send(
                         ShippingAddressUiEvent.ShowSnackBar(
-                            message = "The address field is empty. Please input the name",
+                            message = "The address field is empty. Please input the address",
                             field = ShippingAddressField.ADDRESS
                         )
                     )
+                    _state.update { state ->
+                        state.copy(
+                            isClicked = false
+                        )
+                    }
                 }
+
                 current.city.isBlank() -> {
                     _shippingEvents.send(
                         ShippingAddressUiEvent.ShowSnackBar(
-                            message = "The email field is empty. Please input the name",
+                            message = "The city field is empty. Please input the city",
                             field = ShippingAddressField.CITY
                         )
                     )
+                    _state.update { state ->
+                        state.copy(
+                            isClicked = false
+                        )
+                    }
                 }
+
                 else -> {
-                    repository.insertAddress(item)
+                    val isSaved = repository.insertAddress(item)
+
+                    if (isSaved) {
+                        _shippingEvents.send(
+                            ShippingAddressUiEvent.SimpleSnackBar(
+                                message = "Address was saved"
+                            )
+                        )
+                        _state.update { state ->
+                            state.copy(
+                                nameText = "",
+                                address = "",
+                                email = "",
+                                phoneNumber = "",
+                                zipCode = "",
+                                city = "",
+                            )
+                        }
+                    } else {
+                        _state.update { state ->
+                            state.copy(isClicked = false)
+                        }
+                        _shippingEvents.send(
+                            ShippingAddressUiEvent.SimpleSnackBar(
+                                message = "Some fields are empty. Address could not be saved"
+                            )
+                        )
+                    }
                 }
             }
         }
@@ -94,6 +155,7 @@ class ShippingAddressViewModel @Inject constructor(
                         nameText = event.name
                     )
                 }
+                checkAddressFields()
             }
 
             is ShippingAddressEvent.OnEmailTextChange -> {
@@ -102,6 +164,7 @@ class ShippingAddressViewModel @Inject constructor(
                         email = event.value
                     )
                 }
+                checkAddressFields()
             }
 
             is ShippingAddressEvent.OnPhoneNumberTextChange -> {
@@ -110,6 +173,7 @@ class ShippingAddressViewModel @Inject constructor(
                         phoneNumber = event.number
                     )
                 }
+                checkAddressFields()
             }
 
             is ShippingAddressEvent.OnAddressTextChange -> {
@@ -118,6 +182,7 @@ class ShippingAddressViewModel @Inject constructor(
                         address = event.address
                     )
                 }
+                checkAddressFields()
             }
 
             is ShippingAddressEvent.OnZipCodeTextChange -> {
@@ -134,6 +199,7 @@ class ShippingAddressViewModel @Inject constructor(
                         city = event.value
                     )
                 }
+                checkAddressFields()
             }
 
             is ShippingAddressEvent.ChoseCountry -> {
@@ -146,17 +212,86 @@ class ShippingAddressViewModel @Inject constructor(
         }
     }
 
-     fun onPaymentMethodClick() {
-        viewModelScope.launch {
-            if (cardRepository.getDefaultCart() != null) {
-                _shippingEvents.send(
-                    ShippingAddressUiEvent.OnDefaultCard
-                )
-            } else {
-                _shippingEvents.send(
-                    ShippingAddressUiEvent.OnQuestionScreen
+    fun onSwitchEvent(event: SwitchEvent) {
+        when (event) {
+            SwitchEvent.OnSave -> {
+                _state.update { state ->
+                    state.copy(
+                        isClicked = true
+                    )
+                }
+                insertAddress(
+                    item = ShippingAddress(
+                        name = _state.value.nameText,
+                        email = _state.value.email,
+                        phoneNumber = _state.value.phoneNumber,
+                        address = _state.value.address,
+                        zipCode = _state.value.zipCode,
+                        city = _state.value.city,
+                        country = _state.value.country
+                    )
                 )
             }
+        }
+    }
+
+
+    fun onPaymentMethodClick() {
+//        viewModelScope.launch {
+//            if (_state.value.isClicked) {
+//                if (cardRepository.getDefaultCart() != null) {
+//                    _shippingEvents.send(
+//                        ShippingAddressUiEvent.OnDefaultCard
+//                    )
+//                    _state.update { state ->
+//                        state.copy(
+//                            isSaveAddressEnabled = false,
+//                            isClicked = false
+//                        )
+//                    }
+//                    Log.d("CheckNav", "Mooved on defaultScreen")
+//                } else {
+//                    _shippingEvents.send(
+//                        ShippingAddressUiEvent.OnQuestionScreen
+//                    )
+//                    _state.update { state ->
+//                        state.copy(
+//                            isSaveAddressEnabled = false,
+//                            isClicked = false
+//                        )
+//                    }
+//                    Log.d("CheckNav", "Mooved on QuestionScreen")
+//                }
+//            } else {
+//                _shippingEvents.send(
+//                    ShippingAddressUiEvent.SimpleSnackBar(
+//                        "The current address hasn't been saved yet"
+//                    )
+//                )
+//            }
+//        }
+        viewModelScope.launch {
+            _shippingEvents.send(
+                ShippingAddressUiEvent.OnQuestionScreen
+            )
+            _state.update { state ->
+                state.copy(
+                    isSaveAddressEnabled = false,
+                    isClicked = false
+                )
+            }
+        }
+    }
+
+    private fun checkAddressFields() {
+        val current = _state.value
+        val isValid = current.nameText.isNotBlank() && current.email.isNotBlank() &&
+                current.phoneNumber.isNotBlank() && current.address.isNotBlank() &&
+                current.city.isNotBlank()
+        _state.update { state ->
+            state.copy(
+                isSaveAddressEnabled = isValid
+            )
         }
     }
 }

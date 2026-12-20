@@ -45,6 +45,7 @@ import com.example.productfireapp.presentation.screens.shipping_adress.view_mode
 import com.example.productfireapp.presentation.screens.shipping_adress.view_model.ShippingAddressField
 import com.example.productfireapp.presentation.screens.shipping_adress.view_model.ShippingAddressUiEvent
 import com.example.productfireapp.presentation.screens.shipping_adress.view_model.ShippingAddressViewModel
+import com.example.productfireapp.presentation.screens.shipping_adress.view_model.SwitchEvent
 import com.example.productfireapp.ui.theme.AppFontFamily
 import com.example.productfireapp.ui.theme.CustomGray
 
@@ -66,8 +67,10 @@ fun NewAddressScreen(
     val cityFocusRequester = remember { FocusRequester() }
 
     val state = shippingAddressViewModel.shippingAddressUiState.collectAsStateWithLifecycle()
-
     val item = state.value
+
+    val isAddressValid = item.nameText.isNotBlank() && item.phoneNumber.isNotBlank() &&
+            item.email.isNotBlank() && item.address.isNotBlank() && item.city.isNotBlank()
 
     var expanded by remember { mutableStateOf(false) }
 
@@ -116,8 +119,11 @@ fun NewAddressScreen(
                     onQuestionScreen()
                 }
 
-
-                else -> {}
+                is ShippingAddressUiEvent.SimpleSnackBar -> {
+                    snackbarHostState.showSnackbar(
+                        message = event.message
+                    )
+                }
             }
         }
     }
@@ -129,24 +135,13 @@ fun NewAddressScreen(
         topBar = {
             ShippingAddressTopBar(
                 backToShippingMethodScreenClick = {
-                    backToShippingMethodScreenClick()
+                        backToShippingMethodScreenClick()
                 }
             )
         },
         bottomBar = {
             ShippingAddressBottomBar(
                 onPaymentMethodClick = {
-                    shippingAddressViewModel.insertAddress(
-                        item = ShippingAddress(
-                            name = item.nameText,
-                            email = item.email,
-                            phoneNumber = item.phoneNumber,
-                            address = item.address,
-                            zipCode = item.zipCode,
-                            city = item.city,
-                            country = item.country
-                        )
-                    )
                     shippingAddressViewModel.onPaymentMethodClick()
                 }
             )
@@ -309,18 +304,11 @@ fun NewAddressScreen(
                 Spacer(modifier = Modifier.height(20.dp))
                 Row() {
                     ShippingAddressSwitch(
+                        isClicked = item.isClicked,
                         onSave = {
-                            shippingAddressViewModel.insertAddress(
-                                item = ShippingAddress(
-                                    name = item.nameText,
-                                    email = item.email,
-                                    phoneNumber = item.phoneNumber,
-                                    address = item.address,
-                                    zipCode = item.zipCode,
-                                    city = item.city,
-                                    country = item.country
-                                )
-                            )
+                           shippingAddressViewModel.onSwitchEvent(
+                               event = SwitchEvent.OnSave
+                           )
                         }
                     )
                     Spacer(modifier = Modifier.width(6.dp))

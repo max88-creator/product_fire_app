@@ -143,7 +143,7 @@ fun NavigationGraph() {
             composable<NavigationRoutes.OrderSuccess>(
                 enterTransition = {
                     slideIntoContainer(
-                        towards = AnimatedContentTransitionScope.SlideDirection.Right,
+                        towards = AnimatedContentTransitionScope.SlideDirection.Left,
                         animationSpec = tween(
                             durationMillis = 500,
                             easing = FastOutSlowInEasing
@@ -163,7 +163,7 @@ fun NavigationGraph() {
             composable<NavigationRoutes.ShippingMethodScreen>(
                 enterTransition = {
                     slideIntoContainer(
-                        towards = AnimatedContentTransitionScope.SlideDirection.Right,
+                        towards = AnimatedContentTransitionScope.SlideDirection.Left,
                         animationSpec = tween(
                             durationMillis = 500,
                             easing = FastOutSlowInEasing

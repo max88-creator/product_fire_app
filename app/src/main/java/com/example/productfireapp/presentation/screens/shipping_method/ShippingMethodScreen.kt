@@ -37,7 +37,6 @@ fun ShippingMethodScreen(
     backToBasketScreenClick: () -> Unit,
     shippingMethodViewModel: ShippingMethodViewModel = hiltViewModel()
 ) {
-
     LaunchedEffect(Unit) {
         shippingMethodViewModel.uiEvents.collect { event ->
             when (event) {

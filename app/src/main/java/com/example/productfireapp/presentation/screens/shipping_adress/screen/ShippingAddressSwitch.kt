@@ -24,15 +24,21 @@ import com.example.productfireapp.ui.theme.MediumPrimary
 
 @Composable
 fun ShippingAddressSwitch(
+    isClicked: Boolean,
     onSave: () -> Unit
 ) {
     val startOffset = 0
     val endOffset = 13
 
     var boxState by remember { mutableIntStateOf(startOffset) }
-    val offset by animateDpAsState(targetValue = boxState.dp)
+    val offset by animateDpAsState(
+        targetValue = if (isClicked) {
+            endOffset.dp
+        } else {
+            startOffset.dp
+        }
+    )
 
-    var isClicked by remember { mutableStateOf(false) }
     Box(
         modifier = Modifier
             .width(29.dp)
@@ -41,12 +47,6 @@ fun ShippingAddressSwitch(
             .clickable(
                 onClick = {
                     onSave()
-                    isClicked = !isClicked
-                    boxState = if (isClicked) {
-                        endOffset
-                    } else {
-                        startOffset
-                    }
                 }
             )
             .background(

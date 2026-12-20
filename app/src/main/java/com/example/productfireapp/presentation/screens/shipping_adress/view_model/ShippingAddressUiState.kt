@@ -9,6 +9,9 @@ data class ShippingAddressUiState(
     val address: String = "",
     val zipCode: String = "",
     val city: String = "",
+    val isClickEnable: Boolean = false,
+    val isSaveAddressEnabled: Boolean = false,
+    val isClicked: Boolean = false,
     val country: Country = Country.RUSSIA
 )
 

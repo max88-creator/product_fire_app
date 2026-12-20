@@ -17,7 +17,6 @@ import javax.inject.Singleton
 class CheckoutState @Inject constructor(
     basketItemRepository: BasketItemRepository
 ) {
-
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     val itemsState = basketItemRepository.getAllItems()
         .map { items ->
