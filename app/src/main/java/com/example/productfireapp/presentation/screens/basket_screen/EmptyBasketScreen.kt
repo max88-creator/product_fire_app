@@ -37,7 +37,9 @@ fun EmptyBasketScreen(
             )
         },
         bottomBar = {
-
+            EmptyBasketScreen(
+                backClick = {}
+            )
         }
     ) { paddingValues ->
         Column(
