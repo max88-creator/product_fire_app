@@ -36,10 +36,11 @@ fun OrderSuccessTopBar(
             .background(Color.White)
             .padding(start = 17.dp)
     ) {
-        Spacer(modifier = Modifier.height(53.dp))
+        Spacer(modifier = Modifier.height(33.dp))
         Row(
             modifier = Modifier
-                .fillMaxWidth(),
+                .fillMaxWidth()
+                .padding(bottom = 15.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             IconButton(
@@ -65,6 +66,6 @@ fun OrderSuccessTopBar(
                     )
                 )
         }
-        Spacer(modifier = Modifier.width(35.dp))
+        Spacer(modifier = Modifier.width(45.dp))
     }
 }

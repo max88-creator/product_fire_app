@@ -54,7 +54,8 @@ fun NavigationGraph() {
                 destination?.hasRoute<NavigationRoutes.ShippingAddressScreen>() != true &&
                 destination?.hasRoute<NavigationRoutes.PaymentMethodScreen>() != true &&
                 destination?.hasRoute<NavigationRoutes.Question>() != true &&
-                destination?.hasRoute<NavigationRoutes.TrackOrder>() != true
+                destination?.hasRoute<NavigationRoutes.TrackOrder>() != true &&
+                destination?.hasRoute<NavigationRoutes.OrderSuccess>() != true
 
     var selectedItemTitle by rememberSaveable {
         mutableStateOf(BottomMenuItem.Home.title)

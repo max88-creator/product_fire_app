@@ -55,6 +55,6 @@ fun OrderSuccessBottomBar(
                 )
             )
         }
-        Spacer(modifier = Modifier.height(67.dp))
+        Spacer(modifier = Modifier.height(29.dp))
     }
 }

@@ -10,9 +10,14 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Scaffold
@@ -25,10 +30,12 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
@@ -48,6 +55,7 @@ import com.example.productfireapp.presentation.screens.shipping_adress.view_mode
 import com.example.productfireapp.presentation.screens.shipping_adress.view_model.SwitchEvent
 import com.example.productfireapp.ui.theme.AppFontFamily
 import com.example.productfireapp.ui.theme.CustomGray
+import kotlinx.coroutines.launch
 
 @Composable
 fun NewAddressScreen(
@@ -60,11 +68,21 @@ fun NewAddressScreen(
         SnackbarHostState()
     }
 
+    val scope = rememberCoroutineScope()
+
     val nameFocusRequester = remember { FocusRequester() }
     val emailFocusRequester = remember { FocusRequester() }
     val phoneFocusRequester = remember { FocusRequester() }
     val addressFocusRequester = remember { FocusRequester() }
     val cityFocusRequester = remember { FocusRequester() }
+
+    val nameBringRequester = remember { BringIntoViewRequester() }
+    val emailBringRequester = remember { BringIntoViewRequester() }
+    val addressBringRequester = remember { BringIntoViewRequester() }
+    val phoneNumberBringRequester = remember { BringIntoViewRequester() }
+    val zipcodeBringRequester = remember { BringIntoViewRequester() }
+    val cityBringRequester = remember { BringIntoViewRequester() }
+    val countryBringRequester = remember { BringIntoViewRequester() }
 
     val state = shippingAddressViewModel.shippingAddressUiState.collectAsStateWithLifecycle()
     val item = state.value
@@ -132,7 +150,7 @@ fun NewAddressScreen(
         topBar = {
             ShippingAddressTopBar(
                 backToShippingMethodScreenClick = {
-                        backToShippingMethodScreenClick()
+                    backToShippingMethodScreenClick()
                 }
             )
         },
@@ -147,7 +165,10 @@ fun NewAddressScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
+                .imePadding()
                 .padding(paddingValues)
+
+                .verticalScroll(rememberScrollState())
                 .background(color = CustomGray.copy(alpha = 0.1f))
         ) {
             Spacer(modifier = Modifier.height(22.dp))
@@ -176,7 +197,17 @@ fun NewAddressScreen(
                     label = "Name",
                     iconModifier = Modifier.size(24.dp),
                     modifier = Modifier
-                        .focusRequester(nameFocusRequester),
+                        .focusRequester(nameFocusRequester)
+                        .bringIntoViewRequester(nameBringRequester)
+                        .onFocusChanged(
+                            onFocusChanged = {
+                                if (it.isFocused) {
+                                    scope.launch {
+                                        nameBringRequester.bringIntoView()
+                                    }
+                                }
+                            }
+                        ),
                     onValueChange = {
                         shippingAddressViewModel.onEvent(
                             ShippingAddressEvent.OnNameTextChange(
@@ -193,7 +224,17 @@ fun NewAddressScreen(
                         .width(23.dp)
                         .height(18.dp),
                     modifier = Modifier
-                        .focusRequester(emailFocusRequester),
+                        .focusRequester(emailFocusRequester)
+                        .bringIntoViewRequester(emailBringRequester)
+                        .onFocusChanged(
+                            onFocusChanged = {
+                                if (it.isFocused) {
+                                    scope.launch {
+                                        emailBringRequester.bringIntoView()
+                                    }
+                                }
+                            }
+                        ),
                     onValueChange = {
                         shippingAddressViewModel.onEvent(
                             ShippingAddressEvent.OnEmailTextChange(
@@ -209,7 +250,17 @@ fun NewAddressScreen(
                     iconModifier = Modifier
                         .size(23.dp),
                     modifier = Modifier
-                        .focusRequester(phoneFocusRequester),
+                        .focusRequester(phoneFocusRequester)
+                        .bringIntoViewRequester(phoneNumberBringRequester)
+                        .onFocusChanged(
+                            onFocusChanged = {
+                                if (it.isFocused) {
+                                    scope.launch {
+                                        phoneNumberBringRequester.bringIntoView()
+                                    }
+                                }
+                            }
+                        ),
                     onValueChange = {
                         shippingAddressViewModel.onEvent(
                             ShippingAddressEvent.OnPhoneNumberTextChange(
@@ -226,7 +277,17 @@ fun NewAddressScreen(
                         .width(20.dp)
                         .height(26.dp),
                     modifier = Modifier
-                        .focusRequester(addressFocusRequester),
+                        .focusRequester(addressFocusRequester)
+                        .bringIntoViewRequester(addressBringRequester)
+                        .onFocusChanged(
+                            onFocusChanged = {
+                                if (it.isFocused) {
+                                    scope.launch {
+                                        addressBringRequester.bringIntoView()
+                                    }
+                                }
+                            }
+                        ),
                     onValueChange = {
                         shippingAddressViewModel.onEvent(
                             ShippingAddressEvent.OnAddressTextChange(
@@ -242,7 +303,17 @@ fun NewAddressScreen(
                     iconModifier = Modifier
                         .width(26.dp)
                         .height(18.dp),
-                    modifier = Modifier,
+                    modifier = Modifier
+                        .bringIntoViewRequester(zipcodeBringRequester)
+                        .onFocusChanged(
+                            onFocusChanged = {
+                                if (it.isFocused) {
+                                    scope.launch {
+                                        zipcodeBringRequester.bringIntoView()
+                                    }
+                                }
+                            }
+                        ),
                     onValueChange = {
                         shippingAddressViewModel.onEvent(
                             ShippingAddressEvent.OnZipCodeTextChange(
@@ -257,7 +328,18 @@ fun NewAddressScreen(
                     label = "City",
                     iconModifier = Modifier
                         .size(24.dp),
-                    modifier = Modifier.focusRequester(cityFocusRequester),
+                    modifier = Modifier
+                        .focusRequester(cityFocusRequester)
+                        .bringIntoViewRequester(cityBringRequester)
+                        .onFocusChanged(
+                            onFocusChanged = {
+                                if (it.isFocused) {
+                                    scope.launch {
+                                        cityBringRequester.bringIntoView()
+                                    }
+                                }
+                            }
+                        ),
                     onValueChange = {
                         shippingAddressViewModel.onEvent(
                             ShippingAddressEvent.OnCityTextChange(
@@ -266,7 +348,10 @@ fun NewAddressScreen(
                         )
                     }
                 )
-                Box {
+                Box(
+                    modifier = Modifier
+                        .bringIntoViewRequester(countryBringRequester)
+                ) {
                     CountryTextField(
                         selectedCountry = item.country,
                         onExpandedClick = { expanded = !expanded }
@@ -303,9 +388,9 @@ fun NewAddressScreen(
                     ShippingAddressSwitch(
                         isClicked = item.isClicked,
                         onSave = {
-                           shippingAddressViewModel.onSwitchEvent(
-                               event = SwitchEvent.OnSave
-                           )
+                            shippingAddressViewModel.onSwitchEvent(
+                                event = SwitchEvent.OnSave
+                            )
                         }
                     )
                     Spacer(modifier = Modifier.width(6.dp))
