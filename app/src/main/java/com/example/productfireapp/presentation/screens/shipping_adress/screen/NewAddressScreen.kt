@@ -208,11 +208,17 @@ fun NewAddressScreen(
                                 }
                             }
                         ),
+                    isHintVisible = item.isNameHintVisible,
                     onValueChange = {
                         shippingAddressViewModel.onEvent(
                             ShippingAddressEvent.OnNameTextChange(
                                 name = it
                             )
+                        )
+                    },
+                    onFocusChange = {
+                        shippingAddressViewModel.onEvent(
+                            ShippingAddressEvent.ChangeNameFocus(it)
                         )
                     }
                 )
@@ -235,11 +241,17 @@ fun NewAddressScreen(
                                 }
                             }
                         ),
+                    isHintVisible = item.isEmailHintVisible,
                     onValueChange = {
                         shippingAddressViewModel.onEvent(
                             ShippingAddressEvent.OnEmailTextChange(
                                 value = it
                             )
+                        )
+                    },
+                    onFocusChange = {
+                        shippingAddressViewModel.onEvent(
+                            ShippingAddressEvent.ChangeEmailFocus(it)
                         )
                     }
                 )
@@ -261,11 +273,17 @@ fun NewAddressScreen(
                                 }
                             }
                         ),
+                    isHintVisible = item.isPhoneHintVisible,
                     onValueChange = {
                         shippingAddressViewModel.onEvent(
                             ShippingAddressEvent.OnPhoneNumberTextChange(
                                 number = it
                             )
+                        )
+                    },
+                    onFocusChange = {
+                        shippingAddressViewModel.onEvent(
+                            ShippingAddressEvent.ChangePhoneFocus(it)
                         )
                     }
                 )
@@ -288,12 +306,16 @@ fun NewAddressScreen(
                                 }
                             }
                         ),
+                    isHintVisible = item.isAddressHintVisible,
                     onValueChange = {
                         shippingAddressViewModel.onEvent(
                             ShippingAddressEvent.OnAddressTextChange(
                                 address = it
                             )
                         )
+                    },
+                    onFocusChange = {
+                        ShippingAddressEvent.ChangeAddressFocus(it)
                     }
                 )
                 ShippingAddressTextField(
@@ -314,12 +336,16 @@ fun NewAddressScreen(
                                 }
                             }
                         ),
+                    isHintVisible = item.isZipCodeHintVisible,
                     onValueChange = {
                         shippingAddressViewModel.onEvent(
                             ShippingAddressEvent.OnZipCodeTextChange(
                                 value = it
                             )
                         )
+                    },
+                    onFocusChange = {
+                        ShippingAddressEvent.ChangeZipCodeFocus(it)
                     }
                 )
                 ShippingAddressTextField(
@@ -340,11 +366,17 @@ fun NewAddressScreen(
                                 }
                             }
                         ),
+                    isHintVisible = item.isZipCodeHintVisible,
                     onValueChange = {
                         shippingAddressViewModel.onEvent(
                             ShippingAddressEvent.OnCityTextChange(
                                 value = it
                             )
+                        )
+                    },
+                    onFocusChange = {
+                        shippingAddressViewModel.onEvent(
+                            ShippingAddressEvent.ChangeCityFocus(it)
                         )
                     }
                 )

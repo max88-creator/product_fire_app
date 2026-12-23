@@ -1,14 +1,12 @@
 package com.example.productfireapp.presentation.screens.shipping_adress.view_model
 
-import android.util.Log
-import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.productfireapp.domain.models.ShippingAddress
 import com.example.productfireapp.domain.repositories.CreditCartRepository
 import com.example.productfireapp.domain.repositories.ShippingAddressRepository
-import com.google.firebase.crashlytics.internal.model.CrashlyticsReport
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -24,9 +22,11 @@ class ShippingAddressViewModel @Inject constructor(
     private val cardRepository: CreditCartRepository
 ) : ViewModel() {
 
+
     private val _state = MutableStateFlow(
         ShippingAddressUiState()
     )
+
 
     private val _shippingEvents = Channel<ShippingAddressUiEvent>(Channel.BUFFERED)
     val shippingUiEvent = _shippingEvents.receiveAsFlow()
@@ -158,6 +158,15 @@ class ShippingAddressViewModel @Inject constructor(
                 checkAddressFields()
             }
 
+            is ShippingAddressEvent.ChangeNameFocus -> {
+                _state.update { state ->
+                    state.copy(
+                        isNameHintVisible = !event.nameFocus.isFocused &&
+                                _state.value.nameText.isNotBlank()
+                    )
+                }
+            }
+
             is ShippingAddressEvent.OnEmailTextChange -> {
                 _state.update { state ->
                     state.copy(
@@ -165,6 +174,15 @@ class ShippingAddressViewModel @Inject constructor(
                     )
                 }
                 checkAddressFields()
+            }
+
+            is ShippingAddressEvent.ChangeEmailFocus -> {
+                _state.update { state ->
+                    state.copy(
+                        isEmailHintVisible = !event.emailFocus.isFocused &&
+                                _state.value.email.isNotBlank()
+                    )
+                }
             }
 
             is ShippingAddressEvent.OnPhoneNumberTextChange -> {
@@ -176,6 +194,15 @@ class ShippingAddressViewModel @Inject constructor(
                 checkAddressFields()
             }
 
+            is ShippingAddressEvent.ChangePhoneFocus -> {
+                _state.update { state ->
+                    state.copy(
+                        isPhoneHintVisible = !event.phoneFocus.isFocused &&
+                                _state.value.phoneNumber.isNotBlank()
+                    )
+                }
+            }
+
             is ShippingAddressEvent.OnAddressTextChange -> {
                 _state.update { state ->
                     state.copy(
@@ -185,10 +212,28 @@ class ShippingAddressViewModel @Inject constructor(
                 checkAddressFields()
             }
 
+            is ShippingAddressEvent.ChangeAddressFocus -> {
+                _state.update { state ->
+                    state.copy(
+                        isAddressHintVisible = !event.addressFocus.isFocused &&
+                                _state.value.address.isNotBlank()
+                    )
+                }
+            }
+
             is ShippingAddressEvent.OnZipCodeTextChange -> {
                 _state.update { state ->
                     state.copy(
                         zipCode = event.value
+                    )
+                }
+            }
+
+            is ShippingAddressEvent.ChangeZipCodeFocus -> {
+                _state.update { state ->
+                    state.copy(
+                        isAddressHintVisible = !event.zipCodeFocus.isFocused &&
+                                _state.value.zipCode.isNotBlank()
                     )
                 }
             }
@@ -200,6 +245,23 @@ class ShippingAddressViewModel @Inject constructor(
                     )
                 }
                 checkAddressFields()
+            }
+
+            is ShippingAddressEvent.ChangeCityFocus -> {
+                _state.update { state ->
+                    state.copy(
+                        isAddressHintVisible = !event.cityFocus.isFocused &&
+                                _state.value.city.isNotBlank()
+                    )
+                }
+            }
+
+            is ShippingAddressEvent.ChangeCountryFocus -> {
+                _state.update { state ->
+                    state.copy(
+                        isAddressHintVisible = !event.countryFocus.isFocused
+                    )
+                }
             }
 
             is ShippingAddressEvent.ChoseCountry -> {

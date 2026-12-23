@@ -83,7 +83,11 @@ fun BasketScreen(
             }
         }
     } else {
-        EmptyBasketScreen()
+        EmptyBasketScreen(
+            backClick = {
+                backClick()
+            }
+        )
     }
 }
 
