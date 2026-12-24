@@ -40,55 +40,48 @@ fun BasketScreen(
 
     val totalPrice = basketItemViewModel.totalPrice.collectAsState()
 
-    if (basketItems.value.isNotEmpty()) {
-        Scaffold(
-            topBar = {
-                CartTopBar(
-                    backToHomeScreenClick = {
-                        backClick()
-                    }
-                )
-            },
-            bottomBar = {
-                CartBottomBar(
-                    subtotal = sum,
-                    shippingCharge = shippingCharge.value,
-                    total = totalPrice.value,
-                    onShippingMethodNavigate = {
-                        onShippingMethodNavigate()
-                    }
-                )
-            }
-        ) { paddingValues ->
-            Column(
+    Scaffold(
+        topBar = {
+            CartTopBar(
+                backToHomeScreenClick = {
+                    backClick()
+                }
+            )
+        },
+        bottomBar = {
+            CartBottomBar(
+                subtotal = sum,
+                shippingCharge = shippingCharge.value,
+                total = totalPrice.value,
+                onShippingMethodNavigate = {
+                    onShippingMethodNavigate()
+                }
+            )
+        }
+    ) { paddingValues ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(paddingValues)
+                .background(color = CustomGray.copy(alpha = 0.2f))
+        ) {
+            Spacer(modifier = Modifier.height(26.dp))
+            LazyColumn(
                 modifier = Modifier
-                    .fillMaxSize()
-                    .padding(paddingValues)
-                    .background(color = CustomGray.copy(alpha = 0.2f))
+                    .fillMaxWidth()
+                    .padding(horizontal = 17.dp)
             ) {
-                Spacer(modifier = Modifier.height(26.dp))
-                LazyColumn(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 17.dp)
-                ) {
-                    items(items) { item ->
-                        SwipeItem(
-                            vegetable = item,
-                            onDeleteClick = { basketItemViewModel.delete(item.id) }
-                        )
-                        Spacer(modifier = Modifier.height(14.dp))
-                    }
+                items(items) { item ->
+                    SwipeItem(
+                        vegetable = item,
+                        onDeleteClick = { basketItemViewModel.delete(item.id) }
+                    )
+                    Spacer(modifier = Modifier.height(14.dp))
                 }
             }
         }
-    } else {
-        EmptyBasketScreen(
-            backClick = {
-                backClick()
-            }
-        )
     }
 }
+
 
 

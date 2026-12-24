@@ -33,7 +33,7 @@ import com.example.productfireapp.presentation.screens.home_screen.ProductsList
 import com.example.productfireapp.presentation.screens.shipping_method.ShippingMethodScreen
 import com.example.productfireapp.presentation.screens.shipping_adress.screen.NewAddressScreen
 import com.example.productfireapp.track_order.TrackOrderScreen
-import com.example.productfireapp.user_screen.UserScreen
+import com.example.productfireapp.account_screen.AccountScreen
 
 @Composable
 fun NavigationGraph() {
@@ -198,7 +198,7 @@ fun NavigationGraph() {
                         )
                     )
                 }
-            ) { UserScreen() }
+            ) { AccountScreen() }
 
             composable<NavigationRoutes.Basket>(
                 enterTransition = {

@@ -5,6 +5,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import com.example.productfireapp.account_screen.AccountScreen
 import com.example.productfireapp.navigation.NavigationGraph
 import com.example.productfireapp.presentation.screens.order_succes.OrderSuccessScreen
 import com.example.productfireapp.track_order.TrackOrderScreen
@@ -19,7 +20,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             ProductFireAppTheme {
-                NavigationGraph()
+                AccountScreen()
             }
         }
     }
