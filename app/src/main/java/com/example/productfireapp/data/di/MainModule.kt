@@ -11,6 +11,7 @@ import com.example.productfireapp.data.database_migrations.Migration2_3
 import com.example.productfireapp.data.database_migrations.Migration3_4
 import com.example.productfireapp.data.database_migrations.Migration4_5
 import com.example.productfireapp.data.db.MainDb
+import com.example.productfireapp.domain.dao.AccountDao
 import com.example.productfireapp.domain.dao.BasketItemDao
 import com.example.productfireapp.domain.dao.CreditCartDao
 import com.example.productfireapp.domain.dao.FavoritesDao
@@ -67,6 +68,11 @@ object MainModule {
     @Provides
     fun provideCreditCartDao(mainDb: MainDb): CreditCartDao {
         return mainDb.creditCartDao()
+    }
+
+    @Provides
+    fun provideAccountDao(mainDb: MainDb): AccountDao {
+        return mainDb.accountDao()
     }
 }
 

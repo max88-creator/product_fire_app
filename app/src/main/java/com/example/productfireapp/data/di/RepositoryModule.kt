@@ -1,5 +1,7 @@
 package com.example.productfireapp.data.di
 
+import com.example.productfireapp.account_screen.repository.AccountRepository
+import com.example.productfireapp.account_screen.repository.AccountRepositoryImpl
 import com.example.productfireapp.presentation.screens.basket_screen.repository.BasketItemRepositoryImpl
 import com.example.productfireapp.data.repositories.CreditCartRepositoryImpl
 import com.example.productfireapp.data.repositories.FavoritesRepositoryImpl
@@ -39,4 +41,8 @@ abstract class RepositoryModule {
     @Binds
     @Singleton
     abstract fun bindCreditCartRepository(creditCartRepositoryImpl: CreditCartRepositoryImpl): CreditCartRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindAccountRepository(accountRepositoryImpl: AccountRepositoryImpl): AccountRepository
 }
