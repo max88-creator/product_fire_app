@@ -8,6 +8,7 @@ import com.example.productfireapp.domain.dao.CreditCartDao
 import com.example.productfireapp.domain.dao.FavoritesDao
 import com.example.productfireapp.domain.dao.ShippingAddressDao
 import com.example.productfireapp.domain.dao.VegetableDao
+import com.example.productfireapp.domain.models.Account
 import com.example.productfireapp.domain.models.BasketItem
 import com.example.productfireapp.domain.models.CreditCart
 import com.example.productfireapp.domain.models.Favorite
@@ -21,9 +22,9 @@ import com.example.productfireapp.utils.ConvertCountry
     entities = [
         Vegetable::class, Favorite::class,
         BasketItem::class, ShippingAddress::class,
-        CreditCart::class
+        CreditCart::class, Account::class
                ],
-    version = 7,
+    version = 8,
     exportSchema = true
 )
 abstract class MainDb: RoomDatabase() {

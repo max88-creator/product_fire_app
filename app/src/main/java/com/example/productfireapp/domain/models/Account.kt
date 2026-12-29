@@ -9,5 +9,6 @@ data class Account(
     val id: Int? = null,
     val name: String,
     val lastName: String,
-    val avatar: String?
+    val avatar: String?,
+    val description: String?
 )
