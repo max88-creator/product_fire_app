@@ -30,6 +30,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import coil.compose.AsyncImage
 import com.example.productfireapp.R
 import com.example.productfireapp.domain.models.Vegetable
 import com.example.productfireapp.presentation.viewmodels.FavoritesScreenViewModel
@@ -131,14 +132,23 @@ fun ProductItem(
                             shape = CircleShape
                         )
                 )
-                Image(
-                    painter = painterResource(vegetable.image),
+                AsyncImage(
+                    model = vegetable.image,
                     contentDescription = null,
                     modifier = Modifier
                         .size(79.dp)
                         .offset(x = 0.dp, y = 11.dp)
                         .align(Alignment.BottomCenter)
                 )
+//                Image(
+//                   // painter = painterResource(vegetable.image),
+//                    vegetable.image,
+//                    contentDescription = null,
+//                    modifier = Modifier
+//                        .size(79.dp)
+//                        .offset(x = 0.dp, y = 11.dp)
+//                        .align(Alignment.BottomCenter)
+//                )
             }
             Spacer(modifier = Modifier.height(15.dp))
             Text(

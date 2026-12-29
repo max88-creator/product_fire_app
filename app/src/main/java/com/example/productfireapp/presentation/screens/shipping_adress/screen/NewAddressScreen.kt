@@ -194,7 +194,7 @@ fun NewAddressScreen(
                 ShippingAddressTextField(
                     leadingIcon = R.drawable.ic_name,
                     value = item.nameText,
-                    label = "Name",
+                    label = item.nameHint,
                     iconModifier = Modifier.size(24.dp),
                     modifier = Modifier
                         .focusRequester(nameFocusRequester)
@@ -225,7 +225,7 @@ fun NewAddressScreen(
                 ShippingAddressTextField(
                     leadingIcon = R.drawable.ic_email,
                     value = item.email,
-                    label = "Email address",
+                    label = item.emailHint,
                     iconModifier = Modifier
                         .width(23.dp)
                         .height(18.dp),
@@ -258,7 +258,7 @@ fun NewAddressScreen(
                 ShippingAddressTextField(
                     leadingIcon = R.drawable.ic_telephone,
                     value = item.phoneNumber,
-                    label = "Phone number",
+                    label = item.phoneHint,
                     iconModifier = Modifier
                         .size(23.dp),
                     modifier = Modifier
@@ -290,7 +290,7 @@ fun NewAddressScreen(
                 ShippingAddressTextField(
                     leadingIcon = R.drawable.ic_address,
                     value = item.address,
-                    label = "Address",
+                    label = item.addressHint,
                     iconModifier = Modifier
                         .width(20.dp)
                         .height(26.dp),
@@ -315,13 +315,15 @@ fun NewAddressScreen(
                         )
                     },
                     onFocusChange = {
+                        shippingAddressViewModel.onEvent(
                         ShippingAddressEvent.ChangeAddressFocus(it)
+                        )
                     }
                 )
                 ShippingAddressTextField(
                     leadingIcon = R.drawable.ic_zip_code,
                     value = item.zipCode,
-                    label = "Zip code",
+                    label = item.zipCodeHint,
                     iconModifier = Modifier
                         .width(26.dp)
                         .height(18.dp),
@@ -345,13 +347,15 @@ fun NewAddressScreen(
                         )
                     },
                     onFocusChange = {
+                        shippingAddressViewModel.onEvent(
                         ShippingAddressEvent.ChangeZipCodeFocus(it)
+                        )
                     }
                 )
                 ShippingAddressTextField(
                     leadingIcon = R.drawable.ic_city,
                     value = item.city,
-                    label = "City",
+                    label = item.cityHint,
                     iconModifier = Modifier
                         .size(24.dp),
                     modifier = Modifier
@@ -366,7 +370,7 @@ fun NewAddressScreen(
                                 }
                             }
                         ),
-                    isHintVisible = item.isZipCodeHintVisible,
+                    isHintVisible = item.isCityHintVisible,
                     onValueChange = {
                         shippingAddressViewModel.onEvent(
                             ShippingAddressEvent.OnCityTextChange(

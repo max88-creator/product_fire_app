@@ -1,5 +1,10 @@
 package com.example.productfireapp.account_screen
 
+import android.net.Uri
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContract
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.activity.result.PickVisualMediaRequest
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -16,16 +21,22 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import coil.compose.AsyncImage
 import com.example.productfireapp.R
 import com.example.productfireapp.ui.theme.AppFontFamily
 import com.example.productfireapp.ui.theme.CustomGray
@@ -34,6 +45,26 @@ import com.example.productfireapp.ui.theme.Primary
 @Composable
 @Preview(showBackground = true)
 fun AccountScreen() {
+
+    var isBigAvatarSize by remember { mutableStateOf(false) }
+
+    val bigSize = 255
+    val normalSize = 114
+
+    val avatarSize = if (isBigAvatarSize) bigSize else normalSize
+
+    val photo = ActivityResultContracts.PickVisualMedia()
+
+    var imageUri by remember { mutableStateOf<Uri?>(null) }
+    val photoRequest = PickVisualMediaRequest(
+        mediaType = ActivityResultContracts.PickVisualMedia.ImageOnly
+    )
+    val choiceAvatar = rememberLauncherForActivityResult(
+        contract = photo
+    ) { uri ->
+        imageUri = uri
+    }
+
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -78,17 +109,28 @@ fun AccountScreen() {
             Spacer(modifier = Modifier.height(70.dp))
             Box(
                 modifier = Modifier
-                    .size(114.dp)
+                    .size(avatarSize.dp)
+                    .clickable {
+                        isBigAvatarSize = !isBigAvatarSize
+                    }
             ) {
-                Box(
-                    modifier = Modifier
-                        .size(114.dp)
-                        .clip(CircleShape)
-                        .background(Color.Red)
-                        .clickable {
-
-                        }
-                )
+                if (imageUri == null) {
+                    Box(
+                        modifier = Modifier
+                            .size(avatarSize.dp)
+                            .clip(CircleShape)
+                            .background(Color.Red)
+                    )
+                } else {
+                    AsyncImage(
+                        model = imageUri,
+                        contentDescription = null,
+                        modifier = Modifier
+                            .size(avatarSize.dp)
+                            .clip(CircleShape),
+                        contentScale = ContentScale.Crop
+                    )
+                }
                 Box(
                     modifier = Modifier
                         .align(alignment = Alignment.BottomEnd)
@@ -101,7 +143,9 @@ fun AccountScreen() {
                                 shape = CircleShape
                             )
                             .clickable {
-
+                                choiceAvatar.launch(
+                                    input = photoRequest
+                                )
                             },
                         contentAlignment = Alignment.Center
                     ) {

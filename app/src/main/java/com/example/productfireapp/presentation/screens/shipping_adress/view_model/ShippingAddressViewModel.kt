@@ -162,7 +162,7 @@ class ShippingAddressViewModel @Inject constructor(
                 _state.update { state ->
                     state.copy(
                         isNameHintVisible = !event.nameFocus.isFocused &&
-                                _state.value.nameText.isNotBlank()
+                                _state.value.nameText.isBlank()
                     )
                 }
             }
@@ -180,7 +180,7 @@ class ShippingAddressViewModel @Inject constructor(
                 _state.update { state ->
                     state.copy(
                         isEmailHintVisible = !event.emailFocus.isFocused &&
-                                _state.value.email.isNotBlank()
+                                _state.value.email.isBlank()
                     )
                 }
             }
@@ -198,7 +198,7 @@ class ShippingAddressViewModel @Inject constructor(
                 _state.update { state ->
                     state.copy(
                         isPhoneHintVisible = !event.phoneFocus.isFocused &&
-                                _state.value.phoneNumber.isNotBlank()
+                                _state.value.phoneNumber.isBlank()
                     )
                 }
             }
@@ -216,7 +216,7 @@ class ShippingAddressViewModel @Inject constructor(
                 _state.update { state ->
                     state.copy(
                         isAddressHintVisible = !event.addressFocus.isFocused &&
-                                _state.value.address.isNotBlank()
+                                _state.value.address.isBlank()
                     )
                 }
             }
@@ -232,8 +232,8 @@ class ShippingAddressViewModel @Inject constructor(
             is ShippingAddressEvent.ChangeZipCodeFocus -> {
                 _state.update { state ->
                     state.copy(
-                        isAddressHintVisible = !event.zipCodeFocus.isFocused &&
-                                _state.value.zipCode.isNotBlank()
+                        isZipCodeHintVisible = !event.zipCodeFocus.isFocused &&
+                                _state.value.zipCode.isBlank()
                     )
                 }
             }
@@ -250,8 +250,8 @@ class ShippingAddressViewModel @Inject constructor(
             is ShippingAddressEvent.ChangeCityFocus -> {
                 _state.update { state ->
                     state.copy(
-                        isAddressHintVisible = !event.cityFocus.isFocused &&
-                                _state.value.city.isNotBlank()
+                        isCityHintVisible = !event.cityFocus.isFocused &&
+                                _state.value.city.isBlank()
                     )
                 }
             }
@@ -259,7 +259,7 @@ class ShippingAddressViewModel @Inject constructor(
             is ShippingAddressEvent.ChangeCountryFocus -> {
                 _state.update { state ->
                     state.copy(
-                        isAddressHintVisible = !event.countryFocus.isFocused
+                        isCountryHintVisible = !event.countryFocus.isFocused
                     )
                 }
             }

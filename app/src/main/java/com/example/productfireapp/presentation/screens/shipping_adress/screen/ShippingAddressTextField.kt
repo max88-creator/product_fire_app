@@ -2,6 +2,7 @@ package com.example.productfireapp.presentation.screens.shipping_adress.screen
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -60,18 +61,6 @@ fun ShippingAddressTextField(
                     modifier = iconModifier
                 )
             },
-            label = {
-                Text(
-                    text = label,
-                    style = TextStyle(
-                        fontFamily = AppFontFamily,
-                        fontSize = 15.sp,
-                        fontWeight = FontWeight(500),
-                        color = CustomGray,
-                        letterSpacing = letterSpacing.sp
-                    )
-                )
-            },
             modifier = modifier
                 .fillMaxWidth()
                 .onFocusChanged {
@@ -85,16 +74,22 @@ fun ShippingAddressTextField(
             )
         )
         if (isHintVisible) {
-            Text(
-                text = label,
-                style = TextStyle(
-                    fontFamily = AppFontFamily,
-                    fontSize = 15.sp,
-                    fontWeight = FontWeight(500),
-                    color = CustomGray,
-                    letterSpacing = letterSpacing.sp
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(start = 49.dp, top = 15.dp)
+            ) {
+                Text(
+                    text = label,
+                    style = TextStyle(
+                        fontFamily = AppFontFamily,
+                        fontSize = 15.sp,
+                        fontWeight = FontWeight(500),
+                        color = CustomGray,
+                        letterSpacing = letterSpacing.sp
+                    )
                 )
-            )
+            }
         }
     }
 }

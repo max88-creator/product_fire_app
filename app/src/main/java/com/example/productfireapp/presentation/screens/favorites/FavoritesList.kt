@@ -1,6 +1,7 @@
 package com.example.productfireapp.presentation.screens.favorites
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -31,7 +32,14 @@ fun FavoritesList(
             TopFavoriteBar(
                 backToHomeScreenClick = {
                     backToHome()
-                })
+                }
+            )
+        },
+        bottomBar = {
+            Box(
+                modifier = Modifier
+                    .background(color = CustomGray.copy(alpha = 0.2f))
+            )
         }
     ) { paddingValues ->
         Column(

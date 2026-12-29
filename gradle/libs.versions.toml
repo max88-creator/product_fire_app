@@ -19,6 +19,8 @@ hiltAndroid = "2.60.1"
 hiltPlugin = "2.60.1"
 hiltNavigationCompose = "1.4.0"
 
+coil = "2.7.0"
+
 googleGmsGoogleServices = "4.5.0"
 firebaseAuth = "24.2.0"
 credentials = "1.6.0"
@@ -69,6 +71,9 @@ firebase-crashlytics = { group = "com.google.firebase", name = "firebase-crashly
 androidx-navigation-compose = { group = "androidx.navigation", name = "navigation-compose", version.ref = "navigationCimpose"}
 androidx-compose-runtime = { group = "androidx.compose.runtime", name = "runtime", version.ref = "runtime" }
 navigation-compose = { group = "androidx.navigation", name = "navigation-compose", version.ref = "navigationCompose" }
+
+coil-compose = { group = "io.coil-kt", name = "coil-compose", version.ref = "coil" }
+
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
