@@ -1,4 +1,4 @@
-package com.example.productfireapp.account_screen
+package com.example.productfireapp.account_screen.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
