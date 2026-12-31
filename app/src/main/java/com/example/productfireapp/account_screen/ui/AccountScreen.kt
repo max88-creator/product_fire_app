@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -35,22 +36,37 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil.compose.AsyncImage
 import com.example.productfireapp.R
+import com.example.productfireapp.account_screen.viewModel.AccountEvents
+import com.example.productfireapp.account_screen.viewModel.AccountUiEvents
+import com.example.productfireapp.account_screen.viewModel.AccountViewModel
 import com.example.productfireapp.ui.theme.AppFontFamily
 import com.example.productfireapp.ui.theme.CustomGray
 import com.example.productfireapp.ui.theme.Primary
 
 @Composable
-@Preview(showBackground = true)
-fun AccountScreen() {
+fun AccountScreen(
+    onAddressesListNavigate: () -> Unit,
+    onCardsListNavigate: () -> Unit,
+    onDescriptionScreenNavigate: () -> Unit,
+    onFavoritesScreenNavigate: () -> Unit,
+    onNotificationsListNavigate: () -> Unit,
+    onOrdersListNavigate: () -> Unit,
+    onTransactionsListNavigate: () -> Unit,
+    viewModel: AccountViewModel = hiltViewModel()
+) {
 
-    var isBigAvatarSize by remember { mutableStateOf(false) }
+ //   var isBigAvatarSize by remember { mutableStateOf(false) }
 
+    val state = viewModel.state.collectAsStateWithLifecycle()
+    val vmItem = state.value
     val bigSize = 255
     val normalSize = 114
 
-    val avatarSize = if (isBigAvatarSize) bigSize else normalSize
+    val avatarSize = if (vmItem.isBigAvatarSize) bigSize else normalSize
 
     val photo = ActivityResultContracts.PickVisualMedia()
 
@@ -61,7 +77,20 @@ fun AccountScreen() {
     val choiceAvatar = rememberLauncherForActivityResult(
         contract = photo
     ) { uri ->
-        imageUri = uri
+        vmItem.imageUri = uri
+    }
+    LaunchedEffect(true) {
+        viewModel.uiState.collect { event ->
+            when(event) {
+                AccountUiEvents.OnAddressesNavigate -> onAddressesListNavigate()
+                AccountUiEvents.OnCardsNavigate -> onCardsListNavigate()
+                AccountUiEvents.OnDescriptionNavigate -> onDescriptionScreenNavigate()
+                AccountUiEvents.OnFavoritesNavigate -> onFavoritesScreenNavigate()
+                AccountUiEvents.OnNotificationsNavigate -> onNotificationsListNavigate()
+                AccountUiEvents.OnOrdersNavigate -> onOrdersListNavigate()
+                AccountUiEvents.OnTransactionsNavigate -> onTransactionsListNavigate()
+            }
+        }
     }
 
     Box(
@@ -110,10 +139,12 @@ fun AccountScreen() {
                 modifier = Modifier
                     .size(avatarSize.dp)
                     .clickable {
-                        isBigAvatarSize = !isBigAvatarSize
+                        viewModel.onEvent(
+                            AccountEvents.ChangeAvatarSize
+                        )
                     }
             ) {
-                if (imageUri == null) {
+                if (vmItem.imageUri == null) {
                     Box(
                         modifier = Modifier
                             .size(avatarSize.dp)
@@ -122,7 +153,7 @@ fun AccountScreen() {
                     )
                 } else {
                     AsyncImage(
-                        model = imageUri,
+                        model = vmItem.imageUri,
                         contentDescription = null,
                         modifier = Modifier
                             .size(avatarSize.dp)
@@ -160,7 +191,7 @@ fun AccountScreen() {
             }
             Spacer(modifier = Modifier.height(5.dp))
             Text(
-                text = "User name lastName",
+                text = "AccountScreen name lastName",
                 style = TextStyle(
                     fontFamily = AppFontFamily,
                     fontSize = 15.sp,
@@ -168,7 +199,7 @@ fun AccountScreen() {
                 )
             )
             Text(
-                text = "User email",
+                text = "AccountScreen email",
                 style = TextStyle(
                     fontFamily = AppFontFamily,
                     fontSize = 12.sp,

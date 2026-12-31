@@ -69,7 +69,7 @@ fun NavigationGraph() {
                         selectedItemTitle = title
                         val destination = when (title) {
                             BottomMenuItem.Home.title -> NavigationRoutes.Home
-                            BottomMenuItem.User.title -> NavigationRoutes.User
+                            BottomMenuItem.User.title -> NavigationRoutes.AccountScreen
                             BottomMenuItem.Favorites.title -> NavigationRoutes.Favorites
                             BottomMenuItem.Basket.title -> NavigationRoutes.Basket
                             else -> return@BottomMenu
@@ -188,7 +188,7 @@ fun NavigationGraph() {
             composable<NavigationRoutes.FilterResult> {
                 FilterResultScreen()
             }
-            composable<NavigationRoutes.User>(
+            composable<NavigationRoutes.AccountScreen>(
                 enterTransition = {
                     slideIntoContainer(
                         towards = AnimatedContentTransitionScope.SlideDirection.Left,
@@ -198,7 +198,19 @@ fun NavigationGraph() {
                         )
                     )
                 }
-            ) { AccountScreen() }
+            ) { AccountScreen(
+                onAddressesListNavigate = {},
+                onCardsListNavigate = {},
+                onDescriptionScreenNavigate = {},
+                onFavoritesScreenNavigate = {
+                    navController.navigate(NavigationRoutes.Favorites)
+                },
+                onNotificationsListNavigate = {
+
+                },
+                onOrdersListNavigate = {},
+                onTransactionsListNavigate = {}
+            ) }
 
             composable<NavigationRoutes.Basket>(
                 enterTransition = {
