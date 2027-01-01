@@ -3,6 +3,7 @@ package com.example.productfireapp.account_screen.viewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.productfireapp.account_screen.repository.AccountRepository
+import com.example.productfireapp.domain.models.Account
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -27,6 +28,9 @@ class AccountViewModel @Inject constructor(
     val uiState = _uiState.receiveAsFlow()
 
 
+    val userName = MutableStateFlow("")
+    val userLastName = MutableStateFlow("")
+    val userAvatar = _state.value.imageUri
     fun onEvent(event: AccountEvents) {
         when (event) {
             AccountEvents.ChangeAvatarSize -> {

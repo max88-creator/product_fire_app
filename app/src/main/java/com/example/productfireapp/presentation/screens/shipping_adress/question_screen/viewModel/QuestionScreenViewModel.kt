@@ -1,4 +1,4 @@
-package com.example.productfireapp.presentation.screens.question_screen.viewModel
+package com.example.productfireapp.presentation.screens.shipping_adress.question_screen.viewModel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope

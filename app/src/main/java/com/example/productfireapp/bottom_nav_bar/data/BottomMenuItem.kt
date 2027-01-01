@@ -11,3 +11,4 @@ sealed class BottomMenuItem(
     data object Favorites : BottomMenuItem(title = "Favorites", R.drawable.empty_heart)
     data object Basket : BottomMenuItem(title = "Basket", R.drawable.green_basket)
 }
+

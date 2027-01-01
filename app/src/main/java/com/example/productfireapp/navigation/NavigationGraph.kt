@@ -6,11 +6,13 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.compose.NavHost
@@ -18,7 +20,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.example.productfireapp.add_credit_card.AddCreditCardScreen
-import com.example.productfireapp.presentation.screens.question_screen.ui.QuestionScreen
+import com.example.productfireapp.presentation.screens.shipping_adress.question_screen.ui.QuestionScreen
 import com.example.productfireapp.presentation.screens.basket_screen.BasketScreen
 import com.example.productfireapp.bottom_nav_bar.data.BottomMenuItem
 import com.example.productfireapp.bottom_nav_bar.ui.BottomMenu
@@ -34,15 +36,31 @@ import com.example.productfireapp.presentation.screens.shipping_method.ShippingM
 import com.example.productfireapp.presentation.screens.shipping_adress.screen.NewAddressScreen
 import com.example.productfireapp.track_order.TrackOrderScreen
 import com.example.productfireapp.account_screen.ui.AccountScreen
+import com.example.productfireapp.domain.models.Account
+import com.example.productfireapp.navigation.viewModel.NavUiEvents
+import com.example.productfireapp.navigation.viewModel.NavigationGraphViewModel
 
 @Composable
-fun NavigationGraph() {
+fun NavigationGraph(
+    viewModel: NavigationGraphViewModel = hiltViewModel()
+) {
     val navController = rememberNavController()
     val viewModelStoreOwner = requireNotNull(
         LocalViewModelStoreOwner.current
     ) { }
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val destination = navBackStackEntry?.destination
+
+    LaunchedEffect(Unit) {
+        viewModel.uiEvents.collect { events ->
+            when(events) {
+                NavUiEvents.OnAccountScreenNavigate -> {
+                    navController.navigate(NavigationRoutes.AccountScreen)
+                }
+                NavUiEvents.OnGreetingScreenNavigate -> {}
+            }
+        }
+    }
 
     val showBottomMenu =
         destination?.hasRoute<NavigationRoutes.Basket>() != true &&
@@ -69,7 +87,7 @@ fun NavigationGraph() {
                         selectedItemTitle = title
                         val destination = when (title) {
                             BottomMenuItem.Home.title -> NavigationRoutes.Home
-                            BottomMenuItem.User.title -> NavigationRoutes.AccountScreen
+                            BottomMenuItem.User.title -> viewModel.checkExistAccount()
                             BottomMenuItem.Favorites.title -> NavigationRoutes.Favorites
                             BottomMenuItem.Basket.title -> NavigationRoutes.Basket
                             else -> return@BottomMenu

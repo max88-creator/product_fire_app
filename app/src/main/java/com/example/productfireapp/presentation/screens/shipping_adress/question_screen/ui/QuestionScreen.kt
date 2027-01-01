@@ -1,4 +1,4 @@
-package com.example.productfireapp.presentation.screens.question_screen.ui
+package com.example.productfireapp.presentation.screens.shipping_adress.question_screen.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
@@ -18,9 +18,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.example.productfireapp.R
-import com.example.productfireapp.presentation.screens.question_screen.viewModel.QuestionEvents
-import com.example.productfireapp.presentation.screens.question_screen.viewModel.QuestionScreenViewModel
-import com.example.productfireapp.presentation.screens.question_screen.viewModel.QuestionUiEvents
+import com.example.productfireapp.presentation.screens.shipping_adress.question_screen.viewModel.QuestionEvents
+import com.example.productfireapp.presentation.screens.shipping_adress.question_screen.viewModel.QuestionScreenViewModel
+import com.example.productfireapp.presentation.screens.shipping_adress.question_screen.viewModel.QuestionUiEvents
 import com.example.productfireapp.ui.theme.AppFontFamily
 import com.example.productfireapp.ui.theme.CustomGray
 

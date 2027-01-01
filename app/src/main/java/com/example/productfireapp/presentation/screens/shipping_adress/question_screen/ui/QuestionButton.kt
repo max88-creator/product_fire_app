@@ -1,4 +1,4 @@
-package com.example.productfireapp.presentation.screens.question_screen.ui
+package com.example.productfireapp.presentation.screens.shipping_adress.question_screen.ui
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
