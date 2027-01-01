@@ -1,5 +1,6 @@
 package com.example.productfireapp.account_screen.ui
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -23,6 +24,7 @@ import com.example.productfireapp.ui.theme.Primary
 fun DirectionItem(
     icon: Int,
     text: String,
+    onNavigateClick: () -> Unit,
     iconModifier: Modifier = Modifier
 ) {
     Row(
@@ -56,6 +58,9 @@ fun DirectionItem(
             modifier = Modifier
                 .width(11.dp)
                 .height(18.dp)
+                .clickable {
+                    onNavigateClick()
+                }
         )
     }
 }

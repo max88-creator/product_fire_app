@@ -59,8 +59,6 @@ fun AccountScreen(
     viewModel: AccountViewModel = hiltViewModel()
 ) {
 
- //   var isBigAvatarSize by remember { mutableStateOf(false) }
-
     val state = viewModel.state.collectAsStateWithLifecycle()
     val vmItem = state.value
     val bigSize = 255
@@ -70,18 +68,19 @@ fun AccountScreen(
 
     val photo = ActivityResultContracts.PickVisualMedia()
 
-    var imageUri by remember { mutableStateOf<Uri?>(null) }
     val photoRequest = PickVisualMediaRequest(
         mediaType = ActivityResultContracts.PickVisualMedia.ImageOnly
     )
     val choiceAvatar = rememberLauncherForActivityResult(
         contract = photo
     ) { uri ->
-        vmItem.imageUri = uri
+        viewModel.onEvent(
+            AccountEvents.OnChangePhoto(uri)
+        )
     }
     LaunchedEffect(true) {
         viewModel.uiState.collect { event ->
-            when(event) {
+            when (event) {
                 AccountUiEvents.OnAddressesNavigate -> onAddressesListNavigate()
                 AccountUiEvents.OnCardsNavigate -> onCardsListNavigate()
                 AccountUiEvents.OnDescriptionNavigate -> onDescriptionScreenNavigate()
@@ -124,7 +123,43 @@ fun AccountScreen(
                             .padding(horizontal = 36.dp)
                     ) {
                         Spacer(modifier = Modifier.height(117.dp))
-                        AccountDirectionsList()
+                        AccountDirectionsList(
+                            onAddressClick = {
+                                viewModel.onEvent(
+                                    AccountEvents.OnAddressesNavigate
+                                )
+                            },
+                            onCardsClick = {
+                                viewModel.onEvent(
+                                    AccountEvents.OnCardsNavigate
+                                )
+                            },
+                            onDescriptionClick = {
+                                viewModel.onEvent(
+                                    AccountEvents.OnDescriptionNavigate
+                                )
+                            },
+                            onFavoritesClick = {
+                                viewModel.onEvent(
+                                    AccountEvents.OnFavoritesNavigate
+                                )
+                            },
+                            onNotification = {
+                                viewModel.onEvent(
+                                    AccountEvents.OnNotificationsNavigate
+                                )
+                            },
+                            onOrderClick = {
+                                viewModel.onEvent(
+                                    AccountEvents.OnOrdersNavigate
+                                )
+                            },
+                            onTransactionClick = {
+                                viewModel.onEvent(
+                                    AccountEvents.OnTransactionsNavigate
+                                )
+                            }
+                        )
                     }
                 }
             }

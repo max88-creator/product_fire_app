@@ -23,6 +23,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import coil.compose.AsyncImage
 import com.example.productfireapp.domain.models.Vegetable
 import com.example.productfireapp.ui.theme.AppFontFamily
 import com.example.productfireapp.ui.theme.CustomGray
@@ -57,13 +58,20 @@ fun FavoriteItem(
                     ),
                 contentAlignment = Alignment.Center
             ) {
-                Image(
-                    painter = painterResource(id = vegetable.image),
+                AsyncImage(
+                    model = vegetable.image,
                     contentDescription = null,
                     modifier = Modifier
                         .width(50.dp)
                         .height(41.dp)
                 )
+//                Image(
+//                    painter = painterResource(id = vegetable.image),
+//                    contentDescription = null,
+//                    modifier = Modifier
+//                        .width(50.dp)
+//                        .height(41.dp)
+//                )
             }
             Spacer(modifier = Modifier.width(22.dp))
             Column(

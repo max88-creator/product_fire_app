@@ -38,7 +38,6 @@ fun CartItem(
     val price = vegetable.count * vegetable.coast
 
     val coast = price.formatPrice()
-     val shippingCharge = 0.0
 
 
     Box(

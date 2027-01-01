@@ -1,5 +1,6 @@
 package com.example.productfireapp.account_screen.ui
 
+import android.app.Notification
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -23,8 +24,15 @@ import com.example.productfireapp.ui.theme.AppFontFamily
 import com.example.productfireapp.ui.theme.Primary
 
 @Composable
-@Preview(showBackground = true)
-fun AccountDirectionsList() {
+fun AccountDirectionsList(
+    onAddressClick: () -> Unit,
+    onCardsClick: () -> Unit,
+    onDescriptionClick: () -> Unit,
+    onFavoritesClick: () -> Unit,
+    onNotification: () -> Unit,
+    onOrderClick: () -> Unit,
+    onTransactionClick: () -> Unit,
+) {
     Column(
         modifier = Modifier
             .fillMaxWidth(),
@@ -33,18 +41,21 @@ fun AccountDirectionsList() {
         DirectionItem(
             icon = R.drawable.rounded_person_icon,
             text = "About me",
+            onNavigateClick = onDescriptionClick,
             iconModifier = Modifier
                 .size(20.dp)
         )
         DirectionItem(
             icon = R.drawable.order_box,
             text = "My Orders",
+            onNavigateClick = onOrderClick,
             iconModifier = Modifier
                 .size(19.dp)
         )
         DirectionItem(
             icon = R.drawable.empty_heart,
             text = "My Favorites",
+            onNavigateClick = onFavoritesClick,
             iconModifier = Modifier
                 .width(18.dp)
                 .height(16.dp)
@@ -52,6 +63,7 @@ fun AccountDirectionsList() {
         DirectionItem(
             icon = R.drawable.location,
             text = "My Address",
+            onNavigateClick = onAddressClick,
             iconModifier = Modifier
                 .width(15.dp)
                 .height(20.dp)
@@ -59,6 +71,7 @@ fun AccountDirectionsList() {
         DirectionItem(
             icon = R.drawable.credit_card_icon,
             text = "Credit Cards",
+            onNavigateClick = onCardsClick,
             iconModifier = Modifier
                 .width(20.dp)
                 .height(13.dp)
@@ -66,12 +79,14 @@ fun AccountDirectionsList() {
         DirectionItem(
             icon = R.drawable.transaction_icon,
             text = "Transactions",
+            onNavigateClick = onTransactionClick,
             iconModifier = Modifier
                 .size(22.dp)
         )
         DirectionItem(
             icon = R.drawable.bell_icon,
             text = "Notifications",
+            onNavigateClick = onNotification,
             iconModifier = Modifier
                 .width(19.dp)
                 .height(23.dp)
