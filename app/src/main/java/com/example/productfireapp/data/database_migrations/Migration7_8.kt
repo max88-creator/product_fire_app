@@ -8,7 +8,7 @@ val MIGRATION7_8 = object: Migration(startVersion = 7, endVersion = 8) {
         db.execSQL(
             """
             CREATE TABLE account (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
                 name TEXT NOT NULL,
                 lastName TEXT NOT NULL,
                 avatar TEXT,

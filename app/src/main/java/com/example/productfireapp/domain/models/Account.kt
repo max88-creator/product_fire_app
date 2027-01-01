@@ -5,10 +5,10 @@ import androidx.room.PrimaryKey
 
 @Entity(tableName = "account")
 data class Account(
-    @PrimaryKey
+    @PrimaryKey(autoGenerate = true)
     val id: Int? = null,
     val name: String,
     val lastName: String,
-    val avatar: String?,
-    val description: String?
+    val avatar: String? = null,
+    val description: String? = null
 )
