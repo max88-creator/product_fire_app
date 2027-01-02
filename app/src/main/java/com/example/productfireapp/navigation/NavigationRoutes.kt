@@ -12,6 +12,7 @@ sealed interface NavigationRoutes {
 
     @Serializable
     data object TrackOrder : NavigationRoutes
+
     @Serializable
     data object AddCard : NavigationRoutes {
     }
@@ -36,6 +37,9 @@ sealed interface NavigationRoutes {
 
     @Serializable
     data object AccountScreen : NavigationRoutes
+
+    @Serializable
+    data object GreetingScreen : NavigationRoutes
 
     @Serializable
     data object Favorites : NavigationRoutes

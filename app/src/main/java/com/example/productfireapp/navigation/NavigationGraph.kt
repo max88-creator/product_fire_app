@@ -19,6 +19,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.example.productfireapp.account_screen.greetingscreen.ui.GreetingScreen
 import com.example.productfireapp.add_credit_card.AddCreditCardScreen
 import com.example.productfireapp.presentation.screens.shipping_adress.question_screen.ui.QuestionScreen
 import com.example.productfireapp.presentation.screens.basket_screen.BasketScreen
@@ -53,11 +54,14 @@ fun NavigationGraph(
 
     LaunchedEffect(Unit) {
         viewModel.uiEvents.collect { events ->
-            when(events) {
+            when (events) {
                 NavUiEvents.OnAccountScreenNavigate -> {
                     navController.navigate(NavigationRoutes.AccountScreen)
                 }
-                NavUiEvents.OnGreetingScreenNavigate -> {}
+
+                NavUiEvents.OnGreetingScreenNavigate -> {
+                    navController.navigate(NavigationRoutes.GreetingScreen)
+                }
             }
         }
     }
@@ -83,21 +87,25 @@ fun NavigationGraph(
             if (showBottomMenu) {
                 BottomMenu(
                     selectedItemTitle = selectedItemTitle,
+
                     onItemClick = { title ->
                         selectedItemTitle = title
-                        val destination = when (title) {
-                            BottomMenuItem.Home.title -> NavigationRoutes.Home
-                            BottomMenuItem.User.title -> viewModel.checkExistAccount()
-                            BottomMenuItem.Favorites.title -> NavigationRoutes.Favorites
-                            BottomMenuItem.Basket.title -> NavigationRoutes.Basket
-                            else -> return@BottomMenu
-                        }
-                        navController.navigate(destination) {
-                            popUpTo(NavigationRoutes.Home) {
-                                saveState = true
+                        if (title == BottomMenuItem.User.title) {
+                            viewModel.checkExistAccount()
+                        } else {
+                            val destination = when (title) {
+                                BottomMenuItem.Home.title -> NavigationRoutes.Home
+                                BottomMenuItem.Favorites.title -> NavigationRoutes.Favorites
+                                BottomMenuItem.Basket.title -> NavigationRoutes.Basket
+                                else -> return@BottomMenu
                             }
-                            launchSingleTop = true
-                            restoreState = true
+                            navController.navigate(destination) {
+                                popUpTo(NavigationRoutes.Home) {
+                                    saveState = true
+                                }
+                                launchSingleTop = true
+                                restoreState = true
+                            }
                         }
                     }
                 )
@@ -179,6 +187,21 @@ fun NavigationGraph(
                     }
                 )
             }
+            composable<NavigationRoutes.GreetingScreen>(
+                enterTransition = {
+                    slideIntoContainer(
+                        towards = AnimatedContentTransitionScope.SlideDirection.Left,
+                        animationSpec = tween(
+                            durationMillis = 500,
+                            easing = FastOutSlowInEasing
+                        )
+                    )
+                }
+            ) {
+                GreetingScreen(
+                    backClick = { navController.navigate(NavigationRoutes.Home) }
+                )
+            }
             composable<NavigationRoutes.ShippingMethodScreen>(
                 enterTransition = {
                     slideIntoContainer(
@@ -216,19 +239,21 @@ fun NavigationGraph(
                         )
                     )
                 }
-            ) { AccountScreen(
-                onAddressesListNavigate = {},
-                onCardsListNavigate = {},
-                onDescriptionScreenNavigate = {},
-                onFavoritesScreenNavigate = {
-                    navController.navigate(NavigationRoutes.Favorites)
-                },
-                onNotificationsListNavigate = {
+            ) {
+                AccountScreen(
+                    onAddressesListNavigate = {},
+                    onCardsListNavigate = {},
+                    onDescriptionScreenNavigate = {},
+                    onFavoritesScreenNavigate = {
+                        navController.navigate(NavigationRoutes.Favorites)
+                    },
+                    onNotificationsListNavigate = {
 
-                },
-                onOrdersListNavigate = {},
-                onTransactionsListNavigate = {}
-            ) }
+                    },
+                    onOrdersListNavigate = {},
+                    onTransactionsListNavigate = {}
+                )
+            }
 
             composable<NavigationRoutes.Basket>(
                 enterTransition = {

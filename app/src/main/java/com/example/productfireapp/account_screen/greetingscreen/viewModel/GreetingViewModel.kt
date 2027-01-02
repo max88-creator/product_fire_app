@@ -1,7 +1,9 @@
 package com.example.productfireapp.account_screen.greetingscreen.viewModel
 
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
@@ -21,6 +23,12 @@ class GreetingViewModel @Inject constructor(
             is GreetingEvents.OnLastnameChange -> {
                 registrationState.updateUserLastName(event.lastname)
             }
+        }
+    }
+
+    fun insert() {
+        viewModelScope.launch {
+            registrationState.addAccount()
         }
     }
 }
